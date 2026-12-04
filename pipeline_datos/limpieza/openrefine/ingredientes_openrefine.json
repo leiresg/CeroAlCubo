@@ -1,0 +1,7307 @@
+[
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "ingrediente_original",
+    "expression": "grel:with(value.find(/^[\\d¼½¾⅓⅔⅛][\\d\\/.,¼½¾⅓⅔⅛ ]*/), m, if(m.length() > 0, m[0].trim(), \"\"))",
+    "onError": "set-to-blank",
+    "newColumnName": "num",
+    "columnInsertIndex": 3,
+    "description": "Crear columna num a líndex {1} basada en la columna {2} usant lexpressió grel:with(value.find(/^[\\d¼½¾⅓⅔⅛][\\d\\/.,¼½¾⅓⅔⅛ ]*/), m, if(m.length() > 0, m[0].trim(), \"\"))"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "num",
+    "expression": "grel:if(value == \"\", \"\", with(value.toString().trim().replace(\",\", \".\").replace(\"½\", \" 1/2\").replace(\"¼\", \" 1/4\").replace(\"¾\", \" 3/4\").replace(\"⅓\", \" 1/3\").replace(\"⅔\", \" 2/3\").replace(\"⅛\", \" 1/8\").trim().split(/\\s+/), p, round(forEach(p, t, if(t.contains(\"/\"), 1.0 * toNumber(t.split(\"/\")[0]) / toNumber(t.split(\"/\")[1]), 1.0 * toNumber(t))).sum() * 1000) / 1000.0))",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna num mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "ingrediente_original",
+    "expression": "grel:value.replace(/^[\\d¼½¾⅓⅔⅛][\\d\\/.,¼½¾⅓⅔⅛ ]*/, \"\").trim()",
+    "onError": "set-to-blank",
+    "newColumnName": "resto",
+    "columnInsertIndex": 3,
+    "description": "Crear columna resto a líndex {1} basada en la columna {2} usant lexpressió grel:value.replace(/^[\\d¼½¾⅓⅔⅛][\\d\\/.,¼½¾⅓⅔⅛ ]*/, \"\").trim()"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "ingrediente_original",
+    "expression": "grel:value.unescape(\"html\")",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna ingrediente_original mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "resto",
+    "description": "Esborrar la columna resto"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "num",
+    "description": "Esborrar la columna num"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "ingrediente_original",
+    "expression": "grel:with(value.find(/^[\\d¼½¾⅓⅔⅛][\\d\\/.,¼½¾⅓⅔⅛ ]*/), m, if(m.length() > 0, with(m[0].trim().replace(\",\", \".\").replace(\"½\", \" 1/2\").replace(\"¼\", \" 1/4\").replace(\"¾\", \" 3/4\").replace(\"⅓\", \" 1/3\").replace(\"⅔\", \" 2/3\").replace(\"⅛\", \" 1/8\").trim().split(/\\s+/), p, round(forEach(p, t, if(t.contains(\"/\"), 1.0 * toNumber(t.split(\"/\")[0]) / toNumber(t.split(\"/\")[1]), 1.0 * toNumber(t))).sum() * 1000) / 1000.0), \"\"))",
+    "onError": "set-to-blank",
+    "newColumnName": "num",
+    "columnInsertIndex": 3,
+    "description": "Crear columna num a líndex {1} basada en la columna {2} usant lexpressió grel:with(value.find(/^[\\d¼½¾⅓⅔⅛][\\d\\/.,¼½¾⅓⅔⅛ ]*/), m, if(m.length() > 0, with(m[0].trim().replace(\",\", \".\").replace(\"½\", \" 1/2\").replace(\"¼\", \" 1/4\").replace(\"¾\", \" 3/4\").replace(\"⅓\", \" 1/3\").replace(\"⅔\", \" 2/3\").replace(\"⅛\", \" 1/8\").trim().split(/\\s+/), p, round(forEach(p, t, if(t.contains(\"/\"), 1.0 * toNumber(t.split(\"/\")[0]) / toNumber(t.split(\"/\")[1]), 1.0 * toNumber(t))).sum() * 1000) / 1000.0), \"\"))"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "ingrediente_original",
+    "expression": "grel:value.replace(/^[\\d¼½¾⅓⅔⅛][\\d\\/.,¼½¾⅓⅔⅛ ]*/, \"\").trim()",
+    "onError": "set-to-blank",
+    "newColumnName": "resto",
+    "columnInsertIndex": 3,
+    "description": "Crear columna resto a líndex {1} basada en la columna {2} usant lexpressió grel:value.replace(/^[\\d¼½¾⅓⅔⅛][\\d\\/.,¼½¾⅓⅔⅛ ]*/, \"\").trim()"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "resto",
+    "expression": "grel:if(cells[\"num\"].value == \"\", \"\", with(value.split(\" \")[0].toLowercase(), w, if([\"gramos\",\"gramo\",\"g\",\"gr\",\"gr.\",\"grs.\",\"kg\",\"kg.\",\"kgr.\",\"kilo\",\"kilogramo\",\"kilogramos\",\"lb.\",\"libra\",\"libras\",\"onza\",\"litro\",\"litros\",\"l.\",\"mililitro\",\"mililitros\",\"ml\",\"decilitro\",\"decilitros\",\"centímetro\",\"centímetros\",\"cm\",\"cucharada\",\"cucharadas\",\"cucharadita\",\"cucharaditas\",\"cda\",\"cucharón\",\"cucharones\",\"taza\",\"tazas\",\"tacita\",\"tacitas\",\"vaso\",\"vasos\",\"vasito\",\"vasitos\",\"pocillo\",\"copa\",\"copas\",\"cubilete\",\"cuenco\",\"chorro\",\"chorros\",\"chorrito\",\"pizca\",\"pizcas\",\"pellizco\",\"pellizcos\",\"puñado\",\"puñados\",\"gota\",\"gotas\",\"diente\",\"dientes\",\"hoja\",\"hojas\",\"rama\",\"ramas\",\"ramita\",\"ramitas\",\"ramillete\",\"manojo\",\"manojos\",\"atado\",\"atadillo\",\"cabeza\",\"tallo\",\"tallos\",\"gajo\",\"gajos\",\"hebra\",\"hebras\",\"vaina\",\"vainas\",\"lata\",\"latas\",\"bote\",\"botes\",\"botella\",\"bolsa\",\"bolsas\",\"bolsita\",\"bolsitas\",\"paquete\",\"paquetes\",\"sobre\",\"sobres\",\"tarro\",\"tarros\",\"brick\",\"rodaja\",\"rodajas\",\"loncha\",\"lonchas\",\"lámina\",\"láminas\",\"rebanada\",\"rebanadas\",\"trozo\",\"trozos\",\"pieza\",\"piezas\",\"unidad\",\"unidades\",\"docena\",\"docenas\",\"barra\",\"barras\",\"bloque\",\"bulbo\",\"cubo\",\"cubos\",\"disco\",\"discos\",\"porción\",\"pastilla\",\"pastillas\",\"tableta\",\"placa\",\"placas\",\"lonja\",\"ristra\",\"punta\",\"filete\",\"filetes\"].inArray(w), w, \"\")))",
+    "onError": "set-to-blank",
+    "newColumnName": "unidad",
+    "columnInsertIndex": 4,
+    "description": "Crear columna unidad a líndex {1} basada en la columna {2} usant lexpressió grel:if(cells[\"num\"].value == \"\", \"\", with(value.split(\" \")[0].toLowercase(), w, if([\"gramos\",\"gramo\",\"g\",\"gr\",\"gr.\",\"grs.\",\"kg\",\"kg.\",\"kgr.\",\"kilo\",\"kilogramo\",\"kilogramos\",\"lb.\",\"libra\",\"libras\",\"onza\",\"litro\",\"litros\",\"l.\",\"mililitro\",\"mililitros\",\"ml\",\"decilitro\",\"decilitros\",\"centímetro\",\"centímetros\",\"cm\",\"cucharada\",\"cucharadas\",\"cucharadita\",\"cucharaditas\",\"cda\",\"cucharón\",\"cucharones\",\"taza\",\"tazas\",\"tacita\",\"tacitas\",\"vaso\",\"vasos\",\"vasito\",\"vasitos\",\"pocillo\",\"copa\",\"copas\",\"cubilete\",\"cuenco\",\"chorro\",\"chorros\",\"chorrito\",\"pizca\",\"pizcas\",\"pellizco\",\"pellizcos\",\"puñado\",\"puñados\",\"gota\",\"gotas\",\"diente\",\"dientes\",\"hoja\",\"hojas\",\"rama\",\"ramas\",\"ramita\",\"ramitas\",\"ramillete\",\"manojo\",\"manojos\",\"atado\",\"atadillo\",\"cabeza\",\"tallo\",\"tallos\",\"gajo\",\"gajos\",\"hebra\",\"hebras\",\"vaina\",\"vainas\",\"lata\",\"latas\",\"bote\",\"botes\",\"botella\",\"bolsa\",\"bolsas\",\"bolsita\",\"bolsitas\",\"paquete\",\"paquetes\",\"sobre\",\"sobres\",\"tarro\",\"tarros\",\"brick\",\"rodaja\",\"rodajas\",\"loncha\",\"lonchas\",\"lámina\",\"láminas\",\"rebanada\",\"rebanadas\",\"trozo\",\"trozos\",\"pieza\",\"piezas\",\"unidad\",\"unidades\",\"docena\",\"docenas\",\"barra\",\"barras\",\"bloque\",\"bulbo\",\"cubo\",\"cubos\",\"disco\",\"discos\",\"porción\",\"pastilla\",\"pastillas\",\"tableta\",\"placa\",\"placas\",\"lonja\",\"ristra\",\"punta\",\"filete\",\"filetes\"].inArray(w), w, \"\")))"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "num",
+    "expression": "grel:if(value.toString() == \"\", \"\", value.toString().replace(/\\.0$/, \"\") + \" \" + if(cells[\"unidad\"].value == \"\", \"unidades\", cells[\"unidad\"].value))",
+    "onError": "set-to-blank",
+    "newColumnName": "cantidad",
+    "columnInsertIndex": 6,
+    "description": "Crear columna cantidad a líndex {1} basada en la columna {2} usant lexpressió grel:if(value.toString() == \"\", \"\", value.toString().replace(/\\.0$/, \"\") + \" \" + if(cells[\"unidad\"].value == \"\", \"unidades\", cells[\"unidad\"].value))"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "resto",
+    "expression": "grel:with(if(cells[\"unidad\"].value == \"\", value, value.replace(/^\\S+\\s*/, \"\")).trim().toLowercase(), r, r.replace(/^(de|del)\\s+((la|el|los|las)\\s+)?/, \"\").trim())",
+    "onError": "set-to-blank",
+    "newColumnName": "nombre",
+    "columnInsertIndex": 4,
+    "description": "Crear columna nombre a líndex {1} basada en la columna {2} usant lexpressió grel:with(if(cells[\"unidad\"].value == \"\", value, value.replace(/^\\S+\\s*/, \"\")).trim().toLowercase(), r, r.replace(/^(de|del)\\s+((la|el|los|las)\\s+)?/, \"\").trim())"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "grel:value.replace(/\\(.*?\\)/, \"\").replace(/[,.;:]+$/, \"\").replace(/\\s+/, \" \").trim()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna nombre mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "grel:value.replace(/^(soperas?|postres?|cúbicos?|pequeños?|pequeñas?|grandes?|medianas?|medianos?|colmadas?|rasas?)\\s+de\\s+/, \"\").replace(/^((de|del|la|el|los|las)\\s+)+/, \"\").replace(/\\s+(al gusto|a gusto|a tu gusto|c\\/n|cantidad necesaria)$/, \"\").trim()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna nombre mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "nombre",
+          "expression": "grel:value.startsWith(\"para \")",
+          "columnName": "nombre",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "Esborrar files"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "grel:value.replace(/^[-\"!\\s]+/, \"\").split(\",\")[0].split(/\\s+(o|y\\/o)\\s+/)[0].replace(/\\s+(c\\/n|cantidad necesaria|al gusto|a gusto|a tu gusto|opcional)\\b.*$/, \"\").trim()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna nombre mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "grel:if(value.startsWith(\"queso\"), value, value.replace(/\\s+(finamente|muy|bien)\\b/, \"\").replace(/\\s+(picad[oa]s?|molid[oa]s?|machacad[oa]s?|rallad[oa]s?|pelad[oa]s?|trocead[oa]s?|laminad[oa]s?|cortad[oa]s?|rebanad[oa]s?|filetead[oa]s?|limpi[oa]s?|grandes?|pequeñ[oa]s?|median[oa]s?|chic[oa]s?|madur[oa]s?|fresc[oa]s?|fino|finos|finas|para (decorar|servir|freír|freir|espolvorear|rebozar|engrasar|acompañar|saltear|sofreír|sofreir|cocinar|aliñar))$/, \"\").replace(/\\s+(y|o|u|no|de|con|sin|en|muy|bien)$/, \"\").trim())",
+    "onError": "keep-original",
+    "repeat": true,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna nombre mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "jugo de limón",
+          "jugo de limon"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "jugo de limón"
+      },
+      {
+        "from": [
+          "pimentón amarillo",
+          "pimenton amarillo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimentón amarillo"
+      },
+      {
+        "from": [
+          "levadura seca de panadero",
+          "levadura de panadero seca"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "levadura panadería"
+      },
+      {
+        "from": [
+          "chicharrón prensado",
+          "chicharron prensado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chicharrón prensado"
+      },
+      {
+        "from": [
+          "galets de pasta",
+          "galets\" de pasta"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "galets de pasta"
+      },
+      {
+        "from": [
+          "orégano",
+          "oregano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "orégano"
+      },
+      {
+        "from": [
+          "sal y pimienta",
+          "pimienta y sal"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "sal y pimienta"
+      },
+      {
+        "from": [
+          "zumo de naranja",
+          "naranja de zumo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zumo de naranja"
+      },
+      {
+        "from": [
+          "paprika",
+          "páprika"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "paprika"
+      },
+      {
+        "from": [
+          "chocolate negro de cobertura",
+          "cobertura de chocolate negro"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chocolate negro postres"
+      },
+      {
+        "from": [
+          "agua fría",
+          "agua fria"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agua "
+      },
+      {
+        "from": [
+          "consomé de pollo",
+          "consome de pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "consomé de pollo"
+      },
+      {
+        "from": [
+          "pimiento rojo y verde",
+          "pimiento verde y rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo y verde"
+      },
+      {
+        "from": [
+          "queso parmesano rallado",
+          "queso rallado parmesano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso parmesano "
+      },
+      {
+        "from": [
+          "cúrcuma",
+          "curcuma"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cúrcuma"
+      },
+      {
+        "from": [
+          "esencia de pan de pascua",
+          "esencia pan de pascua"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "esencia de pan de pascua"
+      },
+      {
+        "from": [
+          "ajos 2",
+          "2 ajos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "2 ajos"
+      },
+      {
+        "from": [
+          "maíz blanco pisado",
+          "maíz pisado blanco"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "maíz blanco pisado"
+      },
+      {
+        "from": [
+          "sirope de agave",
+          "sirope de ágave"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "sirope de agave"
+      },
+      {
+        "from": [
+          "chuño",
+          "chuno"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chuño"
+      },
+      {
+        "from": [
+          "ají panca en pasta",
+          "aji panca en pasta"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají panca en pasta"
+      },
+      {
+        "from": [
+          "consomé de pollo en polvo",
+          "consome de pollo en polvo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "consomé de pollo en polvo"
+      },
+      {
+        "from": [
+          "yogur de soja natural",
+          "yogur natural de soja"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "yogur de soja natural"
+      },
+      {
+        "from": [
+          "limón",
+          "limon"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limón"
+      },
+      {
+        "from": [
+          "chocolate al 80 %",
+          "chocolate al 80%"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chocolate 80 %"
+      },
+      {
+        "from": [
+          "chile de árbol seco",
+          "chile de arbol seco"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile de árbol seco"
+      },
+      {
+        "from": [
+          "cebollín",
+          "cebollin"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebollino"
+      },
+      {
+        "from": [
+          "tortillas de maíz",
+          "tortillas de maiz"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tortillas de maíz"
+      },
+      {
+        "from": [
+          "harina de maíz",
+          "harina de maiz"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina de maíz"
+      },
+      {
+        "from": [
+          "rulo de queso de cabra",
+          "queso rulo de cabra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "rulo de queso de cabra"
+      },
+      {
+        "from": [
+          "ají amarillo en pasta",
+          "aji amarillo en pasta"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají amarillo en pasta"
+      },
+      {
+        "from": [
+          "pasta de ají panca",
+          "pasta de aji panca"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasta de ají panca"
+      },
+      {
+        "from": [
+          "ají amarillo",
+          "aji amarillo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají amarillo"
+      },
+      {
+        "from": [
+          "ají panca",
+          "aji panca"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají panca"
+      },
+      {
+        "from": [
+          "agua suficiente",
+          "suficiente agua"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agua "
+      },
+      {
+        "from": [
+          "plátano",
+          "platano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "plátano"
+      },
+      {
+        "from": [
+          "media cebolla",
+          "cebolla media"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "media cebolla"
+      },
+      {
+        "from": [
+          "pechuga de pollo",
+          "pechuga de de pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pechuga de pollo"
+      },
+      {
+        "from": [
+          "soja liquida",
+          "soja líquida"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "soja liquida"
+      },
+      {
+        "from": [
+          "orégano en polvo",
+          "oregano en polvo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "orégano en polvo"
+      },
+      {
+        "from": [
+          "plátanos",
+          "platanos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "plátanos"
+      },
+      {
+        "from": [
+          "gelatina neutra en polvo",
+          "gelatina en polvo neutra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "gelatina neutra en polvo"
+      },
+      {
+        "from": [
+          "cáscara de naranja",
+          "cascara de naranja"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "naranja"
+      },
+      {
+        "from": [
+          "salsa de ostión",
+          "salsa de ostion"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "salsa de ostión"
+      },
+      {
+        "from": [
+          "chía",
+          "chia"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chía"
+      },
+      {
+        "from": [
+          "crema",
+          "crema -"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "crema"
+      },
+      {
+        "from": [
+          "aji mirasol en pasta",
+          "ají mirasol en pasta"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aji mirasol en pasta"
+      },
+      {
+        "from": [
+          "tomate natural triturado",
+          "tomate triturado natural"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate natural triturado"
+      },
+      {
+        "from": [
+          "cáscara de limón",
+          "cascara de limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cáscara de limón"
+      },
+      {
+        "from": [
+          "pimentón",
+          "pimenton"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimentón"
+      },
+      {
+        "from": [
+          "fécula de maíz",
+          "fécula de maiz"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "fécula de maíz"
+      },
+      {
+        "from": [
+          "calabacín",
+          "calabacin"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "calabacín"
+      },
+      {
+        "from": [
+          "aceite de oliva virgen extra",
+          "aceite de oliva extra virgen"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva virgen extra"
+      },
+      {
+        "from": [
+          "salsa cátsup",
+          "salsa catsup"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "salsa cátsup"
+      },
+      {
+        "from": [
+          "azúcar rubia",
+          "azucar rubia"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar moreno"
+      },
+      {
+        "from": [
+          "ketchup",
+          "kétchup"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ketchup"
+      },
+      {
+        "from": [
+          "judías blancas cocidas",
+          "judias blancas cocidas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "judías blancas "
+      },
+      {
+        "from": [
+          "leche líquida",
+          "leche liquida"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "leche líquida"
+      },
+      {
+        "from": [
+          "ajíes dulces",
+          "ajies dulces"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ajíes dulces"
+      },
+      {
+        "from": [
+          "cabello de ángel",
+          "cabello de angel"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cabello de ángel"
+      },
+      {
+        "from": [
+          "ají",
+          "aji"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají"
+      },
+      {
+        "from": [
+          "aceite de oliva y sal",
+          "sal y aceite de oliva"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva y sal"
+      },
+      {
+        "from": [
+          "orégano seco",
+          "oregano seco"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "orégano seco"
+      },
+      {
+        "from": [
+          "cafe",
+          "café"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "café"
+      },
+      {
+        "from": [
+          "mostaza de dijon",
+          "mostaza de dijón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mostaza de dijon"
+      },
+      {
+        "from": [
+          "azúcar",
+          "azucar"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar"
+      },
+      {
+        "from": [
+          "azúcar granulada",
+          "azucar granulada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar "
+      },
+      {
+        "from": [
+          "tortillas en tiras fritas",
+          "tortillas fritas en tiras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tortillas en tiras fritas"
+      },
+      {
+        "from": [
+          "aji colorado",
+          "ají colorado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aji colorado"
+      },
+      {
+        "from": [
+          "pimentón rojo",
+          "pimenton rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimentón rojo"
+      },
+      {
+        "from": [
+          "queso manchego rallado",
+          "queso rallado manchego"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso manchego "
+      },
+      {
+        "from": [
+          "kion",
+          "kión"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "kion"
+      },
+      {
+        "from": [
+          "pure de manzana",
+          "puré de manzana"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "manzana"
+      },
+      {
+        "from": [
+          "jamón cocido natural",
+          "jamón natural cocido"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "jamón cocido "
+      },
+      {
+        "from": [
+          "ají verde",
+          "aji verde"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají verde"
+      },
+      {
+        "from": [
+          "chile guero",
+          "chile güero"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile guero"
+      },
+      {
+        "from": [
+          "jamón",
+          "jamon"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "jamón"
+      },
+      {
+        "from": [
+          "piernas de pollo con encuentro",
+          "piernas con encuentro de pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pollo"
+      },
+      {
+        "from": [
+          "harina precocida de maiz",
+          "harina precocida de maíz"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina de maiz"
+      },
+      {
+        "from": [
+          "sal de cahuil",
+          "sal de cáhuil"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "sal de cahuil"
+      },
+      {
+        "from": [
+          "papas amarillas y blancas",
+          "papas blancas y amarillas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patatas"
+      },
+      {
+        "from": [
+          "ají morrón rojo",
+          "morrón ají rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají morrón rojo"
+      },
+      {
+        "from": [
+          "chile serrano verde",
+          "chile verde serrano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile serrano verde"
+      },
+      {
+        "from": [
+          "papa en cubos cocida",
+          "papa cocida en cubos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patata"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "queso parmesano",
+          "queso parmesano "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso parmesano"
+      },
+      {
+        "from": [
+          "agua",
+          "agua "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agua"
+      },
+      {
+        "from": [
+          "queso manchego ",
+          "queso manchego"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso manchego "
+      },
+      {
+        "from": [
+          "harina de maíz",
+          "harina de maiz"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina de maíz"
+      },
+      {
+        "from": [
+          "jamón cocido",
+          "jamón cocido "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "jamón cocido"
+      },
+      {
+        "from": [
+          "azúcar",
+          "azúcar "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar"
+      },
+      {
+        "from": [
+          "judías blancas",
+          "judías blancas "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "judías blancas"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "hierbabuena",
+          "hierba buena"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "hierbabuena"
+      },
+      {
+        "from": [
+          "cebollas moradas",
+          "cebollas morada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla morada"
+      },
+      {
+        "from": [
+          "plátanos bellaco",
+          "plátanos bellacos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "plátano"
+      },
+      {
+        "from": [
+          "fideos del nº2",
+          "fideos del nº 2"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "fideos "
+      },
+      {
+        "from": [
+          "palitos de cangrejo",
+          "palitos de cangrejos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "palitos de cangrejo"
+      },
+      {
+        "from": [
+          "hojas de acelga",
+          "hojas de acelgas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "acelga"
+      },
+      {
+        "from": [
+          "alubias blancas",
+          "alubias blanca"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alubias blancas"
+      },
+      {
+        "from": [
+          "cebolla morada",
+          "cebollla morada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla morada"
+      },
+      {
+        "from": [
+          "harina 000",
+          "harina 0000"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina "
+      },
+      {
+        "from": [
+          "cebollas rojas",
+          "cebollas roja"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla roja"
+      },
+      {
+        "from": [
+          "tomillo",
+          "tomilllo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomillo"
+      },
+      {
+        "from": [
+          "tomates verdes",
+          "tomates verde"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "papas amarillas",
+          "papas amarilla"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patatas"
+      },
+      {
+        "from": [
+          "plátanos macho",
+          "plátanos machos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "plátano macho"
+      },
+      {
+        "from": [
+          "tapas de empanadas",
+          "tapas de empanada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tapas de empanadas"
+      },
+      {
+        "from": [
+          "salsa de tomates",
+          "salsa de tomate/tomates"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "salsa de tomate"
+      },
+      {
+        "from": [
+          "leche semi desnatada",
+          "leche semidesnatada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "leche semi desnatada"
+      },
+      {
+        "from": [
+          "chiles chipotle",
+          "chiles chipotles"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chiles chipotle"
+      },
+      {
+        "from": [
+          "hojas de espinaca",
+          "hojas de espinacas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "espinacas"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "harina",
+          "harina "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina"
+      },
+      {
+        "from": [
+          "fideos",
+          "fideos "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "fideos"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "pimiento rojo",
+          "pimento rojo",
+          "pimiento rijo",
+          "pimiento rojos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo"
+      },
+      {
+        "from": [
+          "pimiento verde",
+          "pimento verde",
+          "pimienta verde",
+          "pimiento verdes"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento verde"
+      },
+      {
+        "from": [
+          "huevos l"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevos L"
+      },
+      {
+        "from": [
+          "pimiento rojo",
+          "pimientos rojos",
+          "pimiento rojos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo"
+      },
+      {
+        "from": [
+          "pimiento verde",
+          "pimento verde",
+          "pimiento verdes"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento verde"
+      },
+      {
+        "from": [
+          "chile habanero",
+          "chiles habanero",
+          "chiles habaneros"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile habanero"
+      },
+      {
+        "from": [
+          "tomates rojos",
+          "tomate rojos",
+          "tomates rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "chile serrano",
+          "chiles serranos",
+          "chiles serrano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile serrano"
+      },
+      {
+        "from": [
+          "chiles de árbol secos",
+          "chile de árbol seco",
+          "chiles de árbol seco"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chiles de árbol seco"
+      },
+      {
+        "from": [
+          "polvo de hornear",
+          "polvos de hornear",
+          "polvo de honear"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "polvo de hornear"
+      },
+      {
+        "from": [
+          "cebolleta",
+          "cebolletas",
+          "cebollitas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolleta"
+      },
+      {
+        "from": [
+          "salsa rosa",
+          "salsa roja"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "salsa rosa"
+      },
+      {
+        "from": [
+          "piernas con encuentro",
+          "pierna con encuentro",
+          "piernas con encuentros"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "piernas con encuentro"
+      },
+      {
+        "from": [
+          "ajo 2 dientes",
+          "ajo 4 dientes",
+          "ajo 3 dientes"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "dientes de ajo"
+      },
+      {
+        "from": [
+          "pimiento rojo",
+          "pimento rojo",
+          "pimiento rojos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo"
+      },
+      {
+        "from": [
+          "pimiento verde",
+          "pimientos verdes",
+          "pimiento verdes"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento verde"
+      },
+      {
+        "from": [
+          "huevo xl"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevos XL"
+      },
+      {
+        "from": [
+          "cebolleta",
+          "cebolletas",
+          "cebollita"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolleta"
+      },
+      {
+        "from": [
+          "tomates cherry",
+          "tomate cherry",
+          "tomates cherrys"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate cherry"
+      },
+      {
+        "from": [
+          "pechuga",
+          "pechugas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pechuga"
+      },
+      {
+        "from": [
+          "pimienta negra",
+          "pimienta negro",
+          "pimenta negra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra"
+      },
+      {
+        "from": [
+          "tomate rojo",
+          "tomate rojos",
+          "tomates rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate "
+      },
+      {
+        "from": [
+          "huevos m"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevos M"
+      },
+      {
+        "from": [
+          "pasta de tomate",
+          "pasta de tomates",
+          "pasta te tomate"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasta de tomate"
+      },
+      {
+        "from": [
+          "pimiento verde",
+          "pimienta verde",
+          "pimiento verdes"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento verde"
+      },
+      {
+        "from": [
+          "pimienta",
+          "pimiento",
+          "pimientos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta"
+      },
+      {
+        "from": [
+          "cacahuate",
+          "cacahuetes",
+          "cacahuates"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cacahuete"
+      },
+      {
+        "from": [
+          "cebolleta",
+          "cebollitas",
+          "cebollita"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolleta"
+      },
+      {
+        "from": [
+          "mantequilla",
+          "mantequila",
+          "matequilla"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mantequilla"
+      },
+      {
+        "from": [
+          "solomillo de cerdo",
+          "solomillos de cerdo",
+          "solimillo de cerdo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "solomillo de cerdo"
+      },
+      {
+        "from": [
+          "cebolletas",
+          "cebollitas",
+          "cebollita"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolleta"
+      },
+      {
+        "from": [
+          "tomate rojo",
+          "tomates rojos",
+          "tomate rojos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate "
+      },
+      {
+        "from": [
+          "cebollino",
+          "cebollines",
+          "cebollinos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebollino"
+      },
+      {
+        "from": [
+          "mantequilla",
+          "matequilla",
+          "mnatequilla"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mantequilla"
+      },
+      {
+        "from": [
+          "morcilla",
+          "morcillas",
+          "morcillo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "morcilla"
+      },
+      {
+        "from": [
+          "pimiento rojo",
+          "pimiento rijo",
+          "pimiento rojos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo"
+      },
+      {
+        "from": [
+          "chiles guajillos",
+          "chile guajillo",
+          "chiles guajillo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chiles guajillos"
+      },
+      {
+        "from": [
+          "tomate rojo",
+          "tomates rojos",
+          "tomates rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "lechuga variadas",
+          "lechugas variadas",
+          "lechuga variada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "lechuga "
+      },
+      {
+        "from": [
+          "mozzarella",
+          "muzzarella",
+          "mozarella"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mozzarella"
+      },
+      {
+        "from": [
+          "costillas de cerdo",
+          "costilla de cerdo",
+          "costillar de cerdo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "costillas de cerdo"
+      },
+      {
+        "from": [
+          "tomates de rama",
+          "tomate de rama"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate en rama"
+      },
+      {
+        "from": [
+          "pepino",
+          "pepinos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pepino"
+      },
+      {
+        "from": [
+          "alverjas",
+          "arverjas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alverjas"
+      },
+      {
+        "from": [
+          "tortillas",
+          "tortilla"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tortillas"
+      },
+      {
+        "from": [
+          "cebollino",
+          "cebollinos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebollino"
+      },
+      {
+        "from": [
+          "palito de canela",
+          "palitos de canela"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "canela"
+      },
+      {
+        "from": [
+          "hoja de plátano",
+          "hojas de plátano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "hoja de plátano"
+      },
+      {
+        "from": [
+          "pechuga de pollo",
+          "pechugas de pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pechuga de pollo"
+      },
+      {
+        "from": [
+          "pimiento verde",
+          "pimienta verde"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento verde"
+      },
+      {
+        "from": [
+          "pasta de coditos",
+          "pasta de codito"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasta de coditos"
+      },
+      {
+        "from": [
+          "papas en cubos",
+          "papa en cubos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patatas"
+      },
+      {
+        "from": [
+          "filet de merluza despinado",
+          "filete de merluza despinado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "merluza"
+      },
+      {
+        "from": [
+          "muslos de pollo",
+          "muslo de pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "muslos de pollo"
+      },
+      {
+        "from": [
+          "yemas de huevo",
+          "yema de huevo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevo"
+      },
+      {
+        "from": [
+          "clavos de olor",
+          "clavo de olor"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "clavo"
+      },
+      {
+        "from": [
+          "guisantes 100g",
+          "guisantes 300g"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "guisantes"
+      },
+      {
+        "from": [
+          "cebolla de verdeo",
+          "cebollas de verdeo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla"
+      },
+      {
+        "from": [
+          "tomates cherry",
+          "tomate cherry"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomates cherry"
+      },
+      {
+        "from": [
+          "perejil",
+          "perejill"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "perejil"
+      },
+      {
+        "from": [
+          "berenjena",
+          "berenjenas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "berenjena"
+      },
+      {
+        "from": [
+          "cacahuetes",
+          "cacahuates"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cacahuetes"
+      },
+      {
+        "from": [
+          "ají amarillo entero",
+          "ajís amarillo entero"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají amarillo entero"
+      },
+      {
+        "from": [
+          "avena en hojuelas",
+          "avena en hojuela"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "avena en hojuelas"
+      },
+      {
+        "from": [
+          "naranja",
+          "naranjas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "naranja"
+      },
+      {
+        "from": [
+          "semillas de sésamo",
+          "semillas se sésamo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "semillas de sésamo"
+      },
+      {
+        "from": [
+          "pavo de unos 4 kg",
+          "pavo de unos 5 kg"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pavo "
+      },
+      {
+        "from": [
+          "tomates cherry",
+          "tomates cherrys"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomates cherry"
+      },
+      {
+        "from": [
+          "huesos de ternera",
+          "hueso de ternera"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huesos de ternera"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "huevos 6"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevos "
+      },
+      {
+        "from": [
+          "huevos XL",
+          "huevos xl"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevos XL"
+      },
+      {
+        "from": [
+          "lechuga",
+          "lechuga ",
+          "pechuga"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "lechuga"
+      },
+      {
+        "from": [
+          "tomates",
+          "tomate",
+          "tomate "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "huevos L",
+          "huevos M",
+          "huevos XL",
+          "huevos "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevos L"
+      },
+      {
+        "from": [
+          "huevos",
+          "huevos L",
+          "huevos M",
+          "huevos "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevos"
+      },
+      {
+        "from": [
+          "huevos L",
+          "huevos M",
+          "huevos XL"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevos L"
+      },
+      {
+        "from": [
+          "huevos L",
+          "huevos M",
+          "huevos "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevos L"
+      },
+      {
+        "from": [
+          "calabacitas",
+          "calabacita"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "calabacitas"
+      },
+      {
+        "from": [
+          "salchichas de pavo",
+          "salchicha de pavo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "salchichas de pavo"
+      },
+      {
+        "from": [
+          "pimienta negra en grano",
+          "pimienta negra en granos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra en grano"
+      },
+      {
+        "from": [
+          "tortillas de harina para burrito",
+          "tortillas de harina para burritos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tortillas de harina para burrito"
+      },
+      {
+        "from": [
+          "aceite vegetal",
+          "aceite vegeta"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite vegetal"
+      },
+      {
+        "from": [
+          "patatas",
+          "batatas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patatas"
+      },
+      {
+        "from": [
+          "semillas de girasol",
+          "semilla de girasol"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "semillas de girasol"
+      },
+      {
+        "from": [
+          "estevia",
+          "stevia"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "estevia"
+      },
+      {
+        "from": [
+          "tomatillo",
+          "tomatillos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomates cherry"
+      },
+      {
+        "from": [
+          "cebolla morada",
+          "cebolla moradas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla morada"
+      },
+      {
+        "from": [
+          "harina de garbanzos",
+          "harina de garbanzo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina de garbanzos"
+      },
+      {
+        "from": [
+          "cacahuete",
+          "cacahuetes"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cacahuete"
+      },
+      {
+        "from": [
+          "plátanos",
+          "plátano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "plátano"
+      },
+      {
+        "from": [
+          "caldo de cocido",
+          "caldo del cocido"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caldo de cocido"
+      },
+      {
+        "from": [
+          "vainilla",
+          "vainillas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "vainilla"
+      },
+      {
+        "from": [
+          "salchicha de huacho",
+          "salchichas de huacho"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "salchicha de huacho"
+      },
+      {
+        "from": [
+          "ajíes amarillos",
+          "ajíes amarillo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ajíes amarillos"
+      },
+      {
+        "from": [
+          "pasta de ají panca",
+          "pasta de ají panka"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasta de ají panca"
+      },
+      {
+        "from": [
+          "frutos del bosque",
+          "frutas del bosque"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "frutos del bosque"
+      },
+      {
+        "from": [
+          "yogur griego",
+          "yogurt griego"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "yogur griego"
+      },
+      {
+        "from": [
+          "ajo en polvo",
+          "ají en polvo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ajo en polvo"
+      },
+      {
+        "from": [
+          "cebolla en gajos",
+          "cebollas en gajos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla en gajos"
+      },
+      {
+        "from": [
+          "vainitas",
+          "vainita"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "vainitas"
+      },
+      {
+        "from": [
+          "alverjitas",
+          "alverjita"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alverjitas"
+      },
+      {
+        "from": [
+          "pasta de pistachos",
+          "pasta de pistacho"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasta de pistachos"
+      },
+      {
+        "from": [
+          "espaguetis",
+          "espagueti"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "espaguetis"
+      },
+      {
+        "from": [
+          "crema de leche",
+          "crema le leche"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "crema de leche"
+      },
+      {
+        "from": [
+          "suprema de pollo",
+          "supremas de pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pollo"
+      },
+      {
+        "from": [
+          "alubias blancas secas",
+          "slubias blancas secas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alubias blancas "
+      },
+      {
+        "from": [
+          "harina 2 cucharadas",
+          "harina 4 cucharadas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina "
+      },
+      {
+        "from": [
+          "charque",
+          "charqui"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "charque"
+      },
+      {
+        "from": [
+          "betarragas",
+          "beterragas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "betarragas"
+      },
+      {
+        "from": [
+          "tortillas de maíz",
+          "tortilla de maíz"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tortillas de maíz"
+      },
+      {
+        "from": [
+          "chile pasilla",
+          "chiles pasilla"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile pasilla"
+      },
+      {
+        "from": [
+          "mezclum de lechuga",
+          "mezclum de lechugas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ensalada variada"
+      },
+      {
+        "from": [
+          "huevo para barnizar",
+          "huevo para barinizar"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevo "
+      },
+      {
+        "from": [
+          "caldo de verduras",
+          "caldo de verdura"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caldo de verduras"
+      },
+      {
+        "from": [
+          "papas blancas",
+          "pasas blancas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patatas"
+      },
+      {
+        "from": [
+          "verduras para caldo",
+          "verdura para caldo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "preparado de verduras"
+      },
+      {
+        "from": [
+          "vino blanco",
+          "vino blaco"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "vino blanco"
+      },
+      {
+        "from": [
+          "claras de huevo",
+          "clara de huevo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevo"
+      },
+      {
+        "from": [
+          "miltomate",
+          "miltomates"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "espárragos",
+          "espárrago"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "espárragos"
+      },
+      {
+        "from": [
+          "comino en grano",
+          "cominos en grano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "comino"
+      },
+      {
+        "from": [
+          "leche de soja",
+          "leche de soya"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "leche de soja"
+      },
+      {
+        "from": [
+          "hoja de laurel",
+          "hojas de laurel"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "laurel en hojas"
+      },
+      {
+        "from": [
+          "chorizo en rodajas",
+          "chorizos en rodajas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chorizo en rodajas"
+      },
+      {
+        "from": [
+          "choclo",
+          "choclos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "choclo"
+      },
+      {
+        "from": [
+          "tomate en rama",
+          "tomates en rama"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate en rama"
+      },
+      {
+        "from": [
+          "salchichas",
+          "salchicha"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "salchicha"
+      },
+      {
+        "from": [
+          "huesos de cerdo",
+          "hueso de cerdo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huesos de cerdo"
+      },
+      {
+        "from": [
+          "pimienta de cayena",
+          "pimientas de cayena"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta de cayena"
+      },
+      {
+        "from": [
+          "feta de queso de máquina",
+          "fetas de queso de máquina"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso feta"
+      },
+      {
+        "from": [
+          "pollo pierna con encuentro",
+          "pollo piernas con encuentro"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pollo pierna con encuentro"
+      },
+      {
+        "from": [
+          "aguacate hass",
+          "aguacates hass"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aguacate"
+      },
+      {
+        "from": [
+          "puré de tomate",
+          "puré de tomates"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "puré de tomate"
+      },
+      {
+        "from": [
+          "chorizo",
+          "chorizos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chorizo"
+      },
+      {
+        "from": [
+          "champiñones",
+          "chapiñones"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "champiñón"
+      },
+      {
+        "from": [
+          "quinoa blanca",
+          "quinua blanca"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "quinoa blanca"
+      },
+      {
+        "from": [
+          "olluco",
+          "ollucos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "olluco"
+      },
+      {
+        "from": [
+          "pasas negras",
+          "pasa negras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasas negras"
+      },
+      {
+        "from": [
+          "azúcar avainillado",
+          "azúcar vainillado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar avainillado"
+      },
+      {
+        "from": [
+          "chiles en vinagre",
+          "chile en vinagre"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chiles en vinagre"
+      },
+      {
+        "from": [
+          "pechugas de pavo",
+          "pechuga de pavo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pechugas de pavo"
+      },
+      {
+        "from": [
+          "huevos",
+          "huevos "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevos"
+      },
+      {
+        "from": [
+          "nuez moscada",
+          "nuez mosacada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "nuez moscada"
+      },
+      {
+        "from": [
+          "comino",
+          "cominos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "comino"
+      },
+      {
+        "from": [
+          "empanada",
+          "empanadas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "empanada"
+      },
+      {
+        "from": [
+          "anillas de calamar",
+          "anillos de calamar"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "anillas a la romana"
+      },
+      {
+        "from": [
+          "salsa soja",
+          "salsa soya"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "salsa soja"
+      },
+      {
+        "from": [
+          "ají panca",
+          "ají panka"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají panca"
+      },
+      {
+        "from": [
+          "tinta de calamar congelada",
+          "tinta de calamar congeladas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "calamar"
+      },
+      {
+        "from": [
+          "rábanos",
+          "rábano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "rábanos"
+      },
+      {
+        "from": [
+          "chirivía",
+          "chirivías"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chirivía"
+      },
+      {
+        "from": [
+          "manzanas",
+          "manzana"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "manzanas"
+      },
+      {
+        "from": [
+          "harina de almendras",
+          "harina de almendra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina de almendras"
+      },
+      {
+        "from": [
+          "huesos de pollo",
+          "hueso de pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huesos de pollo"
+      },
+      {
+        "from": [
+          "salsa de soja",
+          "salsa de soya"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "salsa de soja"
+      },
+      {
+        "from": [
+          "caldo de mariscos",
+          "caldo de marisco"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caldo de mariscos"
+      },
+      {
+        "from": [
+          "duraznos",
+          "durazno"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "melocotón"
+      },
+      {
+        "from": [
+          "zapallitos",
+          "zapallito"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zapallo"
+      },
+      {
+        "from": [
+          "pepinillo",
+          "pepinillos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pepinillo"
+      },
+      {
+        "from": [
+          "yogur natural",
+          "yogurt natural"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "yogur natural"
+      },
+      {
+        "from": [
+          "caldo de pollo",
+          "caldo ce pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caldo de pollo"
+      },
+      {
+        "from": [
+          "carcasas de pollo",
+          "carcasa de pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "carcasas de pollo"
+      },
+      {
+        "from": [
+          "cebolla cortada en juliana",
+          "cebollas cortada en juliana"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebollae"
+      },
+      {
+        "from": [
+          "caiguas",
+          "caigua"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caiguas"
+      },
+      {
+        "from": [
+          "mantequilla en cubo",
+          "mantequilla en cubos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mantequilla en cubo"
+      },
+      {
+        "from": [
+          "boniato",
+          "boniatos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "boniato"
+      },
+      {
+        "from": [
+          "pimienta blanca",
+          "pimiento blanca"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta blanca"
+      },
+      {
+        "from": [
+          "alga wakame",
+          "algas wakame"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alga wakame"
+      },
+      {
+        "from": [
+          "guindilla",
+          "guindillas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "guindilla"
+      },
+      {
+        "from": [
+          "batata",
+          "batatas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "batata"
+      },
+      {
+        "from": [
+          "aguacate",
+          "aguacates"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aguacate"
+      },
+      {
+        "from": [
+          "paletillas de cordero",
+          "paletilla de cordero"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "paletillas de cordero"
+      },
+      {
+        "from": [
+          "zanahoria",
+          "zanahorias"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria"
+      },
+      {
+        "from": [
+          "pimienta de chapa",
+          "pimientas de chapa"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta de chapa"
+      },
+      {
+        "from": [
+          "aceite de oliva 4 cucharadas",
+          "aceite de oliva 6 cucharadas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de olivae"
+      },
+      {
+        "from": [
+          "tomates en cubos",
+          "tomate en cubos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "chiles verdes",
+          "chilis verdes"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chiles verdes"
+      },
+      {
+        "from": [
+          "rocoto",
+          "rocotos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "rocoto"
+      },
+      {
+        "from": [
+          "zapallo",
+          "zapallos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zapallo"
+      },
+      {
+        "from": [
+          "carne de res en trozo",
+          "carne de res en trozos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "carne de res "
+      },
+      {
+        "from": [
+          "lubina",
+          "lubinas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "lubina"
+      },
+      {
+        "from": [
+          "aceitunas sin hueso",
+          "aceituna sin hueso"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceitunas manzanilla sin hueso"
+      },
+      {
+        "from": [
+          "chalotas",
+          "chalota"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chalotas"
+      },
+      {
+        "from": [
+          "frijoles negros",
+          "frejoles negros"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alubia negrita"
+      },
+      {
+        "from": [
+          "masa de maíz nixtamalizada",
+          "masa de maíz nixtamalizado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "masa de maíz "
+      },
+      {
+        "from": [
+          "pimento rojo en tiras",
+          "pimiento rojo en tiras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimento rojo "
+      },
+      {
+        "from": [
+          "remolacha",
+          "remolachas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "remolacha"
+      },
+      {
+        "from": [
+          "zanahoria en cubos",
+          "zanahorias en cubos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria "
+      },
+      {
+        "from": [
+          "jugo de 2 limones",
+          "jugo de 3 limones"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limón"
+      },
+      {
+        "from": [
+          "anchoas",
+          "anchoa"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "anchoas"
+      },
+      {
+        "from": [
+          "milanesa de cerdo",
+          "milanesas de cerdo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "milanesa de cerdo"
+      },
+      {
+        "from": [
+          "soya deshidratada",
+          "soya desidratada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "soja texturizada"
+      },
+      {
+        "from": [
+          "camotes",
+          "camote"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "camotes"
+      },
+      {
+        "from": [
+          "patatas",
+          "patata"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patata"
+      },
+      {
+        "from": [
+          "batatas blancas",
+          "patatas blancas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "batata"
+      },
+      {
+        "from": [
+          "chile morita",
+          "chiles morita"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile morita"
+      },
+      {
+        "from": [
+          "almendras",
+          "almendra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "almendras"
+      },
+      {
+        "from": [
+          "milanesas",
+          "milanesa"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "milanesas"
+      },
+      {
+        "from": [
+          "cilantro",
+          "culantro"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cilantro"
+      },
+      {
+        "from": [
+          "puerro",
+          "puerros"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "puerro"
+      },
+      {
+        "from": [
+          "pechuga de pollo sin piel",
+          "pechugas de pollo sin piel"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pechuga de pollo "
+      },
+      {
+        "from": [
+          "comino en polvo",
+          "cominos en polvo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "comino "
+      },
+      {
+        "from": [
+          "tomate para ensalada",
+          "tomates para ensalada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "papa cocida",
+          "papa cocidas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patata"
+      },
+      {
+        "from": [
+          "pimienta negra entera",
+          "pimientas negra entera"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra "
+      },
+      {
+        "from": [
+          "cacahuetes tostados",
+          "cacahuates tostados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cacahuete tostado"
+      },
+      {
+        "from": [
+          "chayote",
+          "chayotes"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chayote"
+      },
+      {
+        "from": [
+          "chile verde",
+          "chili verde"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile verde"
+      },
+      {
+        "from": [
+          "caballa",
+          "caballas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caballa"
+      },
+      {
+        "from": [
+          "acelga",
+          "acelgas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "acelga"
+      },
+      {
+        "from": [
+          "azúcar moreno",
+          "azúcar morena"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar moreno"
+      },
+      {
+        "from": [
+          "lentejas",
+          "lenteja"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "lentejas"
+      },
+      {
+        "from": [
+          "cola de rape",
+          "colas de rape"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "rape"
+      },
+      {
+        "from": [
+          "tomates de pera",
+          "tomate de pera"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomates pera"
+      },
+      {
+        "from": [
+          "tomate perita",
+          "tomates perita"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate pera"
+      },
+      {
+        "from": [
+          "hojas de cilantro",
+          "hojas de culantro"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cilantro"
+      },
+      {
+        "from": [
+          "azúcar blanca",
+          "azúcar blanco"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar blanco"
+      },
+      {
+        "from": [
+          "almejas",
+          "almeja"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "almejas"
+      },
+      {
+        "from": [
+          "ají panca en pasta",
+          "ají panka en pasta"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají panca en pasta"
+      },
+      {
+        "from": [
+          "chiles chipotle adobados",
+          "chiles chipotles adobados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chiles chipotle adobados"
+      },
+      {
+        "from": [
+          "huevo l",
+          "huevo 1"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevo L"
+      },
+      {
+        "from": [
+          "zucchini",
+          "zucchinis"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zucchini"
+      },
+      {
+        "from": [
+          "espinacas",
+          "espinaca"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "espinacas"
+      },
+      {
+        "from": [
+          "fideos del número 2",
+          "fideos del número 4"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "fideo"
+      },
+      {
+        "from": [
+          "parmesano",
+          "oarmesano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "parmesano"
+      },
+      {
+        "from": [
+          "hueso de espinazo",
+          "huesos de espinazo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "hueso de espinazo"
+      },
+      {
+        "from": [
+          "piernas y encuentro de pollo",
+          "piernas y encuentros de pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pollo"
+      },
+      {
+        "from": [
+          "jitomates",
+          "jitomate"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "zanahoria en rodajas",
+          "zanahorias en rodajas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria"
+      },
+      {
+        "from": [
+          "cebolla",
+          "cebollas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla"
+      },
+      {
+        "from": [
+          "galleta oreo",
+          "galletas oreo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "galleta oreo"
+      },
+      {
+        "from": [
+          "longanizas",
+          "longaniza"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "longaniza"
+      },
+      {
+        "from": [
+          "patatas 2",
+          "patatas 4"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patata"
+      },
+      {
+        "from": [
+          "tomates perita en lata",
+          "tomate perita en lata"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate troceaddo"
+      },
+      {
+        "from": [
+          "batatas amarillas",
+          "patatas amarillas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "batata"
+      },
+      {
+        "from": [
+          "patatas monalisa",
+          "patata monalisa"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patata"
+      },
+      {
+        "from": [
+          "garbanzos",
+          "garbanzo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "garbanzos"
+      },
+      {
+        "from": [
+          "azúcar glas",
+          "azúcar glass"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar glas"
+      },
+      {
+        "from": [
+          "lomos de bacalao",
+          "lomo de bacalao"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "lomos de bacalao"
+      },
+      {
+        "from": [
+          "mandarinas",
+          "mandarina"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mandarina"
+      },
+      {
+        "from": [
+          "queso mozzarella",
+          "queso muzzarella"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mozzarella"
+      },
+      {
+        "from": [
+          "pimento verde en tiras",
+          "pimiento verde en tiras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimento verde en tiras"
+      },
+      {
+        "from": [
+          "panceta salada",
+          "panceta salado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "panceta salada"
+      },
+      {
+        "from": [
+          "masa de tarta",
+          "masas de tarta"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "masa de tarta"
+      },
+      {
+        "from": [
+          "solomillo de pavo",
+          "solomillos de pavo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "solomillo de pavo"
+      },
+      {
+        "from": [
+          "chile de árbol",
+          "chiles de árbol"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile de árbol"
+      },
+      {
+        "from": [
+          "butifarra",
+          "butifarras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "butifarra"
+      },
+      {
+        "from": [
+          "choclo en granos",
+          "choclo en grano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "choclo en granos"
+      },
+      {
+        "from": [
+          "papaya",
+          "papayas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "papaya"
+      },
+      {
+        "from": [
+          "queso mozzarella rallado",
+          "queso mozarella rallado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso mozzarella rallado"
+      },
+      {
+        "from": [
+          "ají verde",
+          "ají vede"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají verde"
+      },
+      {
+        "from": [
+          "espinas de pescado",
+          "espina de pescado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "espinas de pescado"
+      },
+      {
+        "from": [
+          "alcachofas",
+          "alcachofa"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alcachofa"
+      },
+      {
+        "from": [
+          "queso ricotta",
+          "queso ricota"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso ricotta"
+      },
+      {
+        "from": [
+          "cayena",
+          "cayenas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cayena"
+      },
+      {
+        "from": [
+          "tomates pera",
+          "tomate pera"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomates pera"
+      },
+      {
+        "from": [
+          "dientes de ajo",
+          "diente de ajo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "dientes de ajo"
+      },
+      {
+        "from": [
+          "chile chipotle",
+          "chiles chipotle"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile chipotle"
+      },
+      {
+        "from": [
+          "setas shiitake",
+          "setas shitake"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "setas shiitake"
+      },
+      {
+        "from": [
+          "zanahoria en tiras",
+          "zanahorias en tiras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria en tiras"
+      },
+      {
+        "from": [
+          "chiles guajillo secos",
+          "chiles guajillos secos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chiles guajillo secos"
+      },
+      {
+        "from": [
+          "patitas de cerdo",
+          "patita de cerdo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patitas de cerdo"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "zanahoria",
+          "zanahoria ",
+          "zanahoria 1"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria"
+      },
+      {
+        "from": [
+          "carne de res",
+          "carne de res "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "carne de res"
+      },
+      {
+        "from": [
+          "comino",
+          "comino "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "comino"
+      },
+      {
+        "from": [
+          "zanahoria",
+          "zanahoria "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria"
+      },
+      {
+        "from": [
+          "pechuga de pollo",
+          "pechuga de pollo "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pechuga de pollo"
+      },
+      {
+        "from": [
+          "masa de maíz",
+          "masa de maíz "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "masa de maíz"
+      },
+      {
+        "from": [
+          "cebolla",
+          "cebollae"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla"
+      },
+      {
+        "from": [
+          "harina",
+          "harina "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina"
+      },
+      {
+        "from": [
+          "pimienta negra",
+          "pimienta negra "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra"
+      },
+      {
+        "from": [
+          "patata",
+          "patatas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patata"
+      },
+      {
+        "from": [
+          "tomates pera",
+          "tomate pera"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomates pera"
+      },
+      {
+        "from": [
+          "alubias blancas",
+          "alubias blancas "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alubias blancas"
+      },
+      {
+        "from": [
+          "zanahoria ",
+          "zanahoria 1"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria "
+      },
+      {
+        "from": [
+          "aceite de oliva",
+          "aceite de olivae"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "zanahoria",
+          "zanahoria "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "pimiento rojo",
+          "pimento rojo ",
+          "pimiento rojo asado",
+          "pimiento rojo 1",
+          "un pimiento rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo"
+      },
+      {
+        "from": [
+          "chips de chocolate",
+          "chips de chocolate blanco",
+          "chispas de chocolate",
+          "chips de chocolate negro"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pepitas de chocolate"
+      },
+      {
+        "from": [
+          "granos de pimienta",
+          "granos de pimienta gorda",
+          "granos de pimienta gordos",
+          "granos de pimientas gordas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra entera"
+      },
+      {
+        "from": [
+          "pimiento rojo",
+          "pimiento rojo asado",
+          "pimiento rojo 1",
+          "un pimiento rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo"
+      },
+      {
+        "from": [
+          "aceite de oliva virgen extra",
+          "aceite de oliva virgen",
+          "aceite oliva virgen extra",
+          "aceite en oliva virgen extra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva virgen extra"
+      },
+      {
+        "from": [
+          "pimiento rojo",
+          "pimento rojo ",
+          "pimiento rojo 1",
+          "un pimiento rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo"
+      },
+      {
+        "from": [
+          "pimientos del piquillo",
+          "pimientos del piquillo 12",
+          "pimientos del piquillo asados",
+          "pimientos del piquillo asados 2"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimientos piquillo"
+      },
+      {
+        "from": [
+          "granos de pimienta negra",
+          "granos de pimienta",
+          "granos de pimienta gordos",
+          "unos granos de pimienta negra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra entera"
+      },
+      {
+        "from": [
+          "aceite de oliva",
+          "aceite oliva",
+          "aceite de oliva /n"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva"
+      },
+      {
+        "from": [
+          "aceitunas verdes",
+          "aceitunas deshuesadas",
+          "aceitunas verdes deshuesadas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceitunas verdes"
+      },
+      {
+        "from": [
+          "jitomate picado sin semillas",
+          "tomate picado sin semillas",
+          "tomates picados sin semillas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "aceitunas verdes",
+          "aceitunas verdes deshuesadas",
+          "aceitunas verdes enteras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceitunas verdes"
+      },
+      {
+        "from": [
+          "bacalao desalado sin espinas",
+          "bacalao fresco sin espinas",
+          "bacalao sin espinas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "bacalao desalado sin espinas"
+      },
+      {
+        "from": [
+          "pimiento rojo",
+          "pimento rojo ",
+          "pimiento rojo 1"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo"
+      },
+      {
+        "from": [
+          "judías verdes",
+          "judías verdes planas",
+          "judía verde"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "judías verdes"
+      },
+      {
+        "from": [
+          "huevo batido para pincelar",
+          "huevo batido para pintar",
+          "huevo para pincelar"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevo"
+      },
+      {
+        "from": [
+          "caldo de pollo/ verduras",
+          "caldo de pollo/res/verduras",
+          "caldo de verduras/pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caldo "
+      },
+      {
+        "from": [
+          "semillas de sésamo",
+          "semillas de sésamo negro",
+          "semillas de sésamo negro sin tostar"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "semillas de sésamo"
+      },
+      {
+        "from": [
+          "vino blanco",
+          "vino blanco seco",
+          "tocino blanco"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "vino blanco"
+      },
+      {
+        "from": [
+          "arroz integral cocido",
+          "arroz integral cocinado",
+          "arroz integral crudo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "arroz integral "
+      },
+      {
+        "from": [
+          "semillas de sésamo",
+          "semillas de sésamo negro",
+          "semillas de sésamo dorado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "semillas de sésamo"
+      },
+      {
+        "from": [
+          "zanahorias cortadas en cubos",
+          "zanahoria cortada en cubitos",
+          "zanahoria cortada en cubos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria"
+      },
+      {
+        "from": [
+          "masa hojaldre",
+          "masa de hojaldre",
+          "masa hojaldrada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "masa hojaldre"
+      },
+      {
+        "from": [
+          "rulo de queso de cabra",
+          "queso de cabra",
+          "queso de cabrales"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "rulo de queso de cabra"
+      },
+      {
+        "from": [
+          "cebolla cortada en pluma",
+          "cebolla cortada pluma",
+          "cebollas cortadas en pluma"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla "
+      },
+      {
+        "from": [
+          "bacalao desalado",
+          "bacalao desalado desmigado",
+          "bacalao desmigado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "bacalao "
+      },
+      {
+        "from": [
+          "nata para montar",
+          "nata para montar 35%",
+          "nata para montar fría"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "nata para montar"
+      },
+      {
+        "from": [
+          "harina pan",
+          "harina para pan"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina de maíz"
+      },
+      {
+        "from": [
+          "tomate triturado",
+          "tomate natural triturado",
+          "tomate triturado al natural"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate triturado"
+      },
+      {
+        "from": [
+          "hojaldre rectangular",
+          "masa de hojaldre rectangular",
+          "rectangular de hojaldre"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "hojaldre "
+      },
+      {
+        "from": [
+          "semillas de sésamo dorado",
+          "semillas de sésamo tostadas",
+          "semillas de sésamo tostado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "semillas de sésamo dorado"
+      },
+      {
+        "from": [
+          "aceite de oliva virgen extra",
+          "aceite oliva virgen extra",
+          "aceite en oliva virgen extra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva virgen extra"
+      },
+      {
+        "from": [
+          "frijoles cocinados",
+          "frijoles negros cocidos",
+          "frijoles negros cocinados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "frijoles "
+      },
+      {
+        "from": [
+          "papas sancochadas",
+          "yuca sancochada",
+          "yucas sancochadas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patatas"
+      },
+      {
+        "from": [
+          "queso de cabra",
+          "queso cabrales",
+          "queso de cabrales"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso de cabra"
+      },
+      {
+        "from": [
+          "cebolla picada en cubos",
+          "cebolla picada en cuadritos",
+          "cebolla picada en dados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla"
+      },
+      {
+        "from": [
+          "zumo de limón",
+          "zumo de un limón",
+          "zumo de lima"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limón"
+      },
+      {
+        "from": [
+          "zapallo italiano",
+          "zapallos italianos",
+          "zapallito italiano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "calabacín"
+      },
+      {
+        "from": [
+          "jugo de limón",
+          "jugo de un limón",
+          "jugo de 1 limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limón"
+      },
+      {
+        "from": [
+          "semillas de sésamo",
+          "semillas de sésamo dorado",
+          "semillas de sésamo tostado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "semillas de sésamo"
+      },
+      {
+        "from": [
+          "pimientas negras",
+          "pimientas enteras",
+          "pimientas negras enteras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra entera"
+      },
+      {
+        "from": [
+          "morrón rojo",
+          "ají morrón rojo",
+          "ají morrón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "morrón rojo"
+      },
+      {
+        "from": [
+          "chips de chocolate",
+          "chips de chocolate blanco",
+          "chips de chocolate negro"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pepitas de chocolate"
+      },
+      {
+        "from": [
+          "aceite de oliva suave",
+          "aceite de oliva sabor suave",
+          "aceite oliva sabor suave"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva "
+      },
+      {
+        "from": [
+          "ralladura de naranja",
+          "ralladura de 1 naranja",
+          "ralladura de naranja/limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "naranja"
+      },
+      {
+        "from": [
+          "granos de pimienta negra",
+          "granos de pimienta",
+          "unos granos de pimienta negra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra entera"
+      },
+      {
+        "from": [
+          "pimientos del piquillo",
+          "pimientos del piquillo 12",
+          "pimientos del piquillo asados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimientos piquillo"
+      },
+      {
+        "from": [
+          "chocolate negro",
+          "chocolate negro 70%",
+          "chocolate negro puro"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chocolate negro"
+      },
+      {
+        "from": [
+          "aceite de oliva suave",
+          "aceite de oliva suave 0",
+          "aceite de oliva sabor suave"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva "
+      },
+      {
+        "from": [
+          "cebolla blanca en julianas",
+          "cebolla morada en julianas",
+          "cebolla en julianas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla "
+      },
+      {
+        "from": [
+          "granos de pimienta gorda",
+          "granos de pimienta gordos",
+          "granos de pimientas gordas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra entera"
+      },
+      {
+        "from": [
+          "pimienta de cayena",
+          "pimienta cayena",
+          "pimienta cayena entera"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta de cayena"
+      },
+      {
+        "from": [
+          "azúcar para el caramelo",
+          "azúcar para hacer el caramelo",
+          "azúcar blanca para el caramelo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar "
+      },
+      {
+        "from": [
+          "dientes de ajo",
+          "3 dientes de ajos duros",
+          "4 dientes de ajos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "dientes de ajo"
+      },
+      {
+        "from": [
+          "pimiento verde italiano",
+          "pimiento rojo y verde italiano",
+          "pimiento verde tipo italiano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento verde italiano"
+      },
+      {
+        "from": [
+          "frijoles cocidos",
+          "frijoles cocinados",
+          "frijoles negros cocinados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "frijoles "
+      },
+      {
+        "from": [
+          "pimientos del piquillo 12",
+          "pimientos del piquillo asados",
+          "pimientos del piquillo asados 2"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimientos del piquillo "
+      },
+      {
+        "from": [
+          "tomate triturado",
+          "tomate natural triturado",
+          "tomates triturados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate triturado"
+      },
+      {
+        "from": [
+          "camote sancochado",
+          "camotes sancochados",
+          "mote sancochado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "camote sancochado"
+      },
+      {
+        "from": [
+          "ralladura de limón",
+          "ralladura de 1 limón",
+          "ralladura limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limón"
+      },
+      {
+        "from": [
+          "pimienta negra",
+          "pimienta en grano",
+          "pimienta negra en grano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra"
+      },
+      {
+        "from": [
+          "pimiento rojo",
+          "pimiento rojo 1",
+          "un pimiento rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo"
+      },
+      {
+        "from": [
+          "agua fría para hidratar la gelatina",
+          "agua para hidratar la gelatina"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agua"
+      },
+      {
+        "from": [
+          "calamares",
+          "calamar"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "calamares"
+      },
+      {
+        "from": [
+          "jugo de limón",
+          "jugo de un limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limón"
+      },
+      {
+        "from": [
+          "pimientos del piquillo asados",
+          "pimientos del piquillo asados 2"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimientos del piquillo "
+      },
+      {
+        "from": [
+          "queso fresco en laminas",
+          "queso fresco en láminas finas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso fresco"
+      },
+      {
+        "from": [
+          "pimienta de cayena",
+          "pimienta cayena"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta de cayena"
+      },
+      {
+        "from": [
+          "aceite de oliva sabor suave",
+          "aceite oliva sabor suave"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva sabor suave"
+      },
+      {
+        "from": [
+          "ají picante",
+          "ajíes picantes"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají picante"
+      },
+      {
+        "from": [
+          "bacalao desalado",
+          "bacalao desalado desmigado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "bacalao "
+      },
+      {
+        "from": [
+          "huevo batido para pincelar",
+          "huevo batido para pintar"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevo"
+      },
+      {
+        "from": [
+          "ají amarillo en juliana",
+          "ají amarillo mediano en juliana"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají amarillo "
+      },
+      {
+        "from": [
+          "yuca sancochada",
+          "yucas sancochadas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "yuca "
+      },
+      {
+        "from": [
+          "chile pasilla",
+          "chile pasa"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile pasilla"
+      },
+      {
+        "from": [
+          "chuchoca",
+          "chucho"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chuchoca"
+      },
+      {
+        "from": [
+          "jamón serrano a taquitos",
+          "jamón serrano en taquitos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "jamón serrano a taquitos"
+      },
+      {
+        "from": [
+          "chiles anchos",
+          "chile ancho"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chiles anchos"
+      },
+      {
+        "from": [
+          "mango ataulfo",
+          "mangos ataulfos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mango "
+      },
+      {
+        "from": [
+          "cebolla cortada en pluma",
+          "cebolla cortada pluma"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla "
+      },
+      {
+        "from": [
+          "mazorcas de maíz",
+          "mazorcas de maíz mini"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mazorcas de maíz"
+      },
+      {
+        "from": [
+          "platano macho cocido en rodajas",
+          "platano macho en rodajas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "platano macho "
+      },
+      {
+        "from": [
+          "pimiento rojo asado",
+          "pimiento rojo 1"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo "
+      },
+      {
+        "from": [
+          "almendra en granillo",
+          "almendra granillo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "almendra "
+      },
+      {
+        "from": [
+          "camote sancochado",
+          "camotes sancochados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "camote sancochado"
+      },
+      {
+        "from": [
+          "aceitunas deshuesadas",
+          "aceitunas verdes deshuesadas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceitunas deshuesadas"
+      },
+      {
+        "from": [
+          "aceite de oliva",
+          "aceite de oliva /n"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva"
+      },
+      {
+        "from": [
+          "butifarra negra",
+          "butifarras negras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "botifarra negra"
+      },
+      {
+        "from": [
+          "bacalao al punto de sal",
+          "bacalao desalado al punto de sal"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "bacalao"
+      },
+      {
+        "from": [
+          "porotos desgranados",
+          "porotos granados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "porotos "
+      },
+      {
+        "from": [
+          "queso crema light",
+          "queso cremoso light"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso crema light"
+      },
+      {
+        "from": [
+          "elote desgranado",
+          "elotes desgranados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "elote desgranado"
+      },
+      {
+        "from": [
+          "harina de fuerza",
+          "harina de fuerza 000"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina de fuerza"
+      },
+      {
+        "from": [
+          "licor de anís",
+          "licor de anís seco"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "licor de anís"
+      },
+      {
+        "from": [
+          "crema de lotus",
+          "crema lotus"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "crema de lotus"
+      },
+      {
+        "from": [
+          "pasta de espagueti",
+          "pasta espagueti"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasta de espagueti"
+      },
+      {
+        "from": [
+          "aceitunas verdes",
+          "aceitunas verdes deshuesadas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceitunas verdes"
+      },
+      {
+        "from": [
+          "judías verdes",
+          "judía verde"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "judías verdes"
+      },
+      {
+        "from": [
+          "cebolla morada en julianas",
+          "cebolla en julianas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla morada en julianas"
+      },
+      {
+        "from": [
+          "ralladura de limón",
+          "ralladura limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ralladura de limón"
+      },
+      {
+        "from": [
+          "berenjena",
+          "berenjena 1"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "berenjena"
+      },
+      {
+        "from": [
+          "tomates perita enlatados",
+          "tomates perita pelados enlatados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate triturado"
+      },
+      {
+        "from": [
+          "pechuga de pollo cocida y desmenuzada",
+          "pechuga de pollo desmenuzada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pechuga de pollo"
+      },
+      {
+        "from": [
+          "gotas de jugo de limón",
+          "unas gotitas de jugo de limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limón"
+      },
+      {
+        "from": [
+          "mariscos surtidos de tu preferencia",
+          "mariscos de tu preferencia"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "marisco"
+      },
+      {
+        "from": [
+          "atún al natural",
+          "atún natural"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "atún al natural"
+      },
+      {
+        "from": [
+          "aceite de achiote",
+          "aceite achiote"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de achiote"
+      },
+      {
+        "from": [
+          "vino blanco",
+          "vino blanco seco"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "vino blanco"
+      },
+      {
+        "from": [
+          "cebolla cortada en cubitos",
+          "cebolla cortada en cubos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla cortada en cubitos"
+      },
+      {
+        "from": [
+          "pimiento dulce",
+          "pimiento dulce rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento dulce"
+      },
+      {
+        "from": [
+          "papas picadas en cubos y cocidas",
+          "papas picadas en cubos y precocidas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patatas"
+      },
+      {
+        "from": [
+          "ají morrón rojo",
+          "ají morrón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají morrón rojo"
+      },
+      {
+        "from": [
+          "anchoas",
+          "anchoas 24"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "anchoas"
+      },
+      {
+        "from": [
+          "levadura seca instantánea",
+          "levadura instantánea"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "levadura seca "
+      },
+      {
+        "from": [
+          "queso rallado semicurado",
+          "queso semicurado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso rallado semicurado"
+      },
+      {
+        "from": [
+          "emincé de carne",
+          "emincé de carne de cerdo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "emincé de carne"
+      },
+      {
+        "from": [
+          "ralladura de limón",
+          "ralladura de 1 limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limón"
+      },
+      {
+        "from": [
+          "frejoles",
+          "frejol"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alubias"
+      },
+      {
+        "from": [
+          "queso manchego ",
+          "queso tipo manchego"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso manchego "
+      },
+      {
+        "from": [
+          "zapallo italiano",
+          "zapallito italiano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "calabacín"
+      },
+      {
+        "from": [
+          "tomate natural triturado",
+          "tomate triturado al natural"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate triturado"
+      },
+      {
+        "from": [
+          "pimienta",
+          "salpimienta"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta"
+      },
+      {
+        "from": [
+          "nata para montar",
+          "nata para montar 35%"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "nata para montar"
+      },
+      {
+        "from": [
+          "ajo enteros",
+          "ajos entera"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ajo "
+      },
+      {
+        "from": [
+          "maíz para tamal",
+          "maíz para tamales"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "maíz "
+      },
+      {
+        "from": [
+          "semillas de lino",
+          "semillas de comino"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "semillas de lino"
+      },
+      {
+        "from": [
+          "lengua",
+          "lenguado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "lengua"
+      },
+      {
+        "from": [
+          "cuartos traseros de pollo",
+          "cuarto trasero de pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cuartos traseros de pollo"
+      },
+      {
+        "from": [
+          "pollo desmenuzado",
+          "pollo asado desmenuzado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pollo desmenuzado"
+      },
+      {
+        "from": [
+          "pasas de corinto",
+          "uvas pasas de corinto"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasas "
+      },
+      {
+        "from": [
+          "galletas de soda",
+          "galletas soda"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "galletas de soda"
+      },
+      {
+        "from": [
+          "pimiento morrón a tiras",
+          "pimiento morrón en tiras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento morrón a tiras"
+      },
+      {
+        "from": [
+          "granos de pimienta gorda",
+          "granos de pimienta gordos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "granos de pimienta gorda"
+      },
+      {
+        "from": [
+          "hojaldre rectangular",
+          "rectangular de hojaldre"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "hojaldre rectangular"
+      },
+      {
+        "from": [
+          "lomitos de atún al natural",
+          "lomitos de atún natural"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "lomitos de atún al natural"
+      },
+      {
+        "from": [
+          "chips de chocolate",
+          "chips de chocolate negro"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pepitas de chocolate"
+      },
+      {
+        "from": [
+          "agua hervida",
+          "agua hervida 1l"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agua "
+      },
+      {
+        "from": [
+          "pimienta en grano",
+          "pimienta negra en grano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta en grano"
+      },
+      {
+        "from": [
+          "papas sancochadas",
+          "yucas sancochadas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patatas"
+      },
+      {
+        "from": [
+          "masa de hojaldre rectangular",
+          "rectangular de hojaldre"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "masa de hojaldre "
+      },
+      {
+        "from": [
+          "pasas sultanas",
+          "uvas pasas sultanas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasas sultanas"
+      },
+      {
+        "from": [
+          "morrón rojo",
+          "ají morrón rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "morrón rojo"
+      },
+      {
+        "from": [
+          "perlas de queso mozzarella",
+          "perlas queso mozzarella"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso mozzarella"
+      },
+      {
+        "from": [
+          "harina pan",
+          "harina para pan"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina pan"
+      },
+      {
+        "from": [
+          "condimentos",
+          "sal y condimentos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "condimentos"
+      },
+      {
+        "from": [
+          "arroz crudo",
+          "arroz en crudo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "arroz crudo"
+      },
+      {
+        "from": [
+          "harina de maíz",
+          "harina de maíz maseca"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina de maíz"
+      },
+      {
+        "from": [
+          "garbanzos cocidos",
+          "garbanzos precocidos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "garbanzos cocidos"
+      },
+      {
+        "from": [
+          "esencia de vainilla",
+          "esencia vainilla"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "esencia de vainilla"
+      },
+      {
+        "from": [
+          "aceite de freír",
+          "aceite suave de freír"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite"
+      },
+      {
+        "from": [
+          "pasta de achiote",
+          "pasta achiote"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasta de achiote"
+      },
+      {
+        "from": [
+          "leche semi desnatada",
+          "leche desnatada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "leche semi desnatada"
+      },
+      {
+        "from": [
+          "salsa de miel y mostaza",
+          "salsa miel y mostaza"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "salsa de miel y mostaza"
+      },
+      {
+        "from": [
+          "pizca de sal",
+          "una pizca de sal"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pizca de sal"
+      },
+      {
+        "from": [
+          "vino blanco",
+          "tocino blanco"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "vino blanco"
+      },
+      {
+        "from": [
+          "huevos",
+          "huevos L"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevos"
+      },
+      {
+        "from": [
+          "pimienta negra recién",
+          "sal y pimienta negra recién"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra recién"
+      },
+      {
+        "from": [
+          "alubias cocidas",
+          "alubias rojas cocidas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alubias cocidas"
+      },
+      {
+        "from": [
+          "filete de pescado blanco",
+          "filetes de pescado blanco despinado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "filete de pescado blanco"
+      },
+      {
+        "from": [
+          "chile guajillo limpios sin semillas",
+          "chiles guajillo limpios sin semillas ni venas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile guajillo limpios sin semillas"
+      },
+      {
+        "from": [
+          "hierbas aromáticas",
+          "hierbas secas aromáticas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "hierbas aromáticas"
+      },
+      {
+        "from": [
+          "huevo batido",
+          "huevos batidos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevo batido"
+      },
+      {
+        "from": [
+          "frijol",
+          "frijoles"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "frijol"
+      },
+      {
+        "from": [
+          "harina pan",
+          "harina panko"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina pan"
+      },
+      {
+        "from": [
+          "fideos de arroz",
+          "fideos de arroz anchos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "fideos de arroz"
+      },
+      {
+        "from": [
+          "chile verde",
+          "chiles verdes"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile verde"
+      },
+      {
+        "from": [
+          "huevos duros",
+          "huevos duros 2"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevo"
+      },
+      {
+        "from": [
+          "pimiento morrón",
+          "pimiento morrón rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento morrón"
+      },
+      {
+        "from": [
+          "aceite suficiente",
+          "aceite el suficiente"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite suficiente"
+      },
+      {
+        "from": [
+          "ají color",
+          "ají de color"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají color"
+      },
+      {
+        "from": [
+          "pescado blanco sin espinas",
+          "pescado sin espinas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pescado blanco"
+      },
+      {
+        "from": [
+          "cebolla",
+          "cebolla 1"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla"
+      },
+      {
+        "from": [
+          "queso crema tipo philadelphia",
+          "queso cremoso tipo philadelphia"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso crema"
+      },
+      {
+        "from": [
+          "bacalao desalado desmigado",
+          "bacalao desmigado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "bacalao "
+      },
+      {
+        "from": [
+          "3 dientes de ajos duros",
+          "4 dientes de ajos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "dientes de ajo"
+      },
+      {
+        "from": [
+          "pimiento verde italiano",
+          "pimiento verde tipo italiano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento verde italiano"
+      },
+      {
+        "from": [
+          "sal y pimienta negra",
+          "sal y pimienta negra al punto"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "sal y pimienta negra"
+      },
+      {
+        "from": [
+          "soja texturizada",
+          "soja texturizada fina"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "soja texturizada"
+      },
+      {
+        "from": [
+          "azúcar para el caramelo",
+          "azúcar para hacer el caramelo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar "
+      },
+      {
+        "from": [
+          "naranja confitada",
+          "naranjas confitadas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "naranja confitada"
+      },
+      {
+        "from": [
+          "ralladura de naranja",
+          "ralladura de naranja/limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "naranja"
+      },
+      {
+        "from": [
+          "pimientas enteras",
+          "pimientas negras enteras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra entera"
+      },
+      {
+        "from": [
+          "queso crema",
+          "queso cremoso"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso crema"
+      },
+      {
+        "from": [
+          "caldo de pollo",
+          "caldo pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caldo de pollo"
+      },
+      {
+        "from": [
+          "rulo de queso de cabra",
+          "queso de cabra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "rulo de queso de cabra"
+      },
+      {
+        "from": [
+          "ciruelas pasas sin hueso",
+          "ciruela pasa sin hueso"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ciruelas pasas sin hueso"
+      },
+      {
+        "from": [
+          "bicarbonato",
+          "carbonato"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "bicarbonato"
+      },
+      {
+        "from": [
+          "zapallo italiano",
+          "zapallos italianos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "calabacín"
+      },
+      {
+        "from": [
+          "pasta de canelones",
+          "pasta de canelón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasta de canelones"
+      },
+      {
+        "from": [
+          "orégano en polvo",
+          "orégano seco en polvo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "orégano en polvo"
+      },
+      {
+        "from": [
+          "pimiento rojo en cubos",
+          "pimiento rojo picado en cubos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo "
+      },
+      {
+        "from": [
+          "pechuga de pollo deshuesada",
+          "pechuga de pollo asada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pechuga de pollo "
+      },
+      {
+        "from": [
+          "caldo de verduras",
+          "caldo de verduras/carne"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caldo de verduras"
+      },
+      {
+        "from": [
+          "aceitunas negras",
+          "aceitunas negras enteras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceitunas negras"
+      },
+      {
+        "from": [
+          "cacao en polvo",
+          "cacao puro en polvo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cacao en polvo"
+      },
+      {
+        "from": [
+          "cáscara de limón",
+          "cáscara de 1 limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cáscara de limón"
+      },
+      {
+        "from": [
+          "habichuelas blancas cocidas",
+          "habichuelas cocidas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alubias blancas"
+      },
+      {
+        "from": [
+          "arroz integral cocido",
+          "arroz integral cocinado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "arroz integral cocido"
+      },
+      {
+        "from": [
+          "nata para montar",
+          "nata para montar fría"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "nata para montar"
+      },
+      {
+        "from": [
+          "carne de vacuno",
+          "carne de vaca"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "carne de vacuno"
+      },
+      {
+        "from": [
+          "aceite de girasol",
+          "aceite girasol"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de girasol"
+      },
+      {
+        "from": [
+          "costillas de cerdo",
+          "costillitas de cerdo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "costillas de cerdo"
+      },
+      {
+        "from": [
+          "pimienta negra",
+          "pimienta negra en grano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra"
+      },
+      {
+        "from": [
+          "aceite de oliva",
+          "aceite oliva"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva"
+      },
+      {
+        "from": [
+          "maní tostado",
+          "pan tostado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "maní tostado"
+      },
+      {
+        "from": [
+          "azúcar para el caramelo",
+          "azúcar blanca para el caramelo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar para el caramelo"
+      },
+      {
+        "from": [
+          "tomate perita cubeteado",
+          "tomates perita cubeteados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate pera"
+      },
+      {
+        "from": [
+          "huevos cocidos",
+          "huevo cocido"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevo"
+      },
+      {
+        "from": [
+          "cebolla picada en cubos",
+          "cebolla picada en cuadritos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla"
+      },
+      {
+        "from": [
+          "masa hojaldre",
+          "masa de hojaldre"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "masa hojaldre"
+      },
+      {
+        "from": [
+          "porotos de manteca",
+          "porotos manteca"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "porotos de manteca"
+      },
+      {
+        "from": [
+          "harina sin preparar",
+          "harina preparada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina sin preparar"
+      },
+      {
+        "from": [
+          "pimienta negra en polvo",
+          "pimienta en polvo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra en polvo"
+      },
+      {
+        "from": [
+          "pulpa de calabaza asada",
+          "puré de calabaza asada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "calabaza"
+      },
+      {
+        "from": [
+          "vino de oporto",
+          "vino oporto"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "vino de oporto"
+      },
+      {
+        "from": [
+          "crema de cacahuetes",
+          "crema de cacahuate"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "crema de cacahuetes"
+      },
+      {
+        "from": [
+          "ralladura de la cáscara de 1 limón",
+          "ralladura de la cascara de limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limón"
+      },
+      {
+        "from": [
+          "pasta de tomate",
+          "passata de tomate"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasta de tomate"
+      },
+      {
+        "from": [
+          "cebollas cambray",
+          "cebollitas cambray"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla"
+      },
+      {
+        "from": [
+          "semillas de sésamo negro",
+          "semillas de sésamo negro sin tostar"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "semillas de sésamo negro"
+      },
+      {
+        "from": [
+          "masa hojaldre",
+          "masa hojaldrada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "masa hojaldre"
+      },
+      {
+        "from": [
+          "caldo de pollo concentrado",
+          "dado de concentrado de caldo de pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caldo de pollo concentrado"
+      },
+      {
+        "from": [
+          "cebolla en rodajas",
+          "cebolla cortada en rodajas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla en rodajas"
+      },
+      {
+        "from": [
+          "levadura de cerveza",
+          "levadura de cerveza 50g"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "levadura de cerveza"
+      },
+      {
+        "from": [
+          "camote sancochado",
+          "mote sancochado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "camote sancochado"
+      },
+      {
+        "from": [
+          "chips de chocolate",
+          "chips de chocolate blanco"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pepitas de chocolate"
+      },
+      {
+        "from": [
+          "mantequilla fría en cubos",
+          "mantequilla en cubo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mantequilla "
+      },
+      {
+        "from": [
+          "cebolla cortada en pluma",
+          "cebollas cortadas en pluma"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla "
+      },
+      {
+        "from": [
+          "pimientas negras",
+          "pimientas negras enteras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra entera"
+      },
+      {
+        "from": [
+          "tomates cubeteados",
+          "tomate cubeteado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "mantequilla a temperatura ambiente",
+          "mantequilla sin sal a temperatura ambiente"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mantequilla "
+      },
+      {
+        "from": [
+          "solomillo de cerdo",
+          "solomillo de cerdo 500gr"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "solomillo de cerdo"
+      },
+      {
+        "from": [
+          "tomate triturado",
+          "tomates triturados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate triturado"
+      },
+      {
+        "from": [
+          "mix de frutos secos para ensaladas",
+          "frutos secos para ensaladas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mix de frutos secos para ensaladas"
+      },
+      {
+        "from": [
+          "harina de trigo con polvos de hornear",
+          "harina de trigo sin polvos de hornear"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina de trigo "
+      },
+      {
+        "from": [
+          "chile chipotle de lata",
+          "chiles chipotles de lata"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chile chipotle de lata"
+      },
+      {
+        "from": [
+          "quinoa cocida",
+          "quinoa ya cocida"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "quinoa "
+      },
+      {
+        "from": [
+          "tomate triturado",
+          "tomate natural triturado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate triturado"
+      },
+      {
+        "from": [
+          "carne para guiso",
+          "carne para guisar"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "carne para guiso"
+      },
+      {
+        "from": [
+          "queso untable",
+          "queso blanco untable"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso crema"
+      },
+      {
+        "from": [
+          "papas grandes amarillas cortadas en cubos",
+          "papas grandes cortadas en cubos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patatas"
+      },
+      {
+        "from": [
+          "zumo de naranja",
+          "zumo de una naranja"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zumo de naranja"
+      },
+      {
+        "from": [
+          "cebolla blanca",
+          "cebollas blancas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla blanca"
+      },
+      {
+        "from": [
+          "bacalao desalado sin espinas",
+          "bacalao sin espinas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "bacalao "
+      },
+      {
+        "from": [
+          "papas medianas en cubos",
+          "papas medianas en cubos cocidas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patatas"
+      },
+      {
+        "from": [
+          "remolacha cocida",
+          "remolachas cocidas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "remolacha cocida"
+      },
+      {
+        "from": [
+          "bacalao fresco sin espinas",
+          "bacalao sin espinas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "bacalao"
+      },
+      {
+        "from": [
+          "mostaza de dijon",
+          "mostaza dijon"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mostaza "
+      },
+      {
+        "from": [
+          "pimientos rojos asados",
+          "pimientos asados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo"
+      },
+      {
+        "from": [
+          "chips de chocolate",
+          "chispas de chocolate"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pepitas de chocolate"
+      },
+      {
+        "from": [
+          "aceite de oliva virgen extra",
+          "aceite de oliva virgen"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva virgen extra"
+      },
+      {
+        "from": [
+          "zanahoria cortada en cubitos",
+          "zanahoria cortada en cubos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria "
+      },
+      {
+        "from": [
+          "fideo chino",
+          "fideos chinos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "fideo chino"
+      },
+      {
+        "from": [
+          "cebolla blanca en julianas",
+          "cebolla en julianas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla "
+      },
+      {
+        "from": [
+          "bacalao desalado sin piel ni espinas",
+          "bacalao sin piel ni espinas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "bacalao "
+      },
+      {
+        "from": [
+          "palitos de surimi",
+          "palitos surimi"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "palitos de surimi"
+      },
+      {
+        "from": [
+          "tallarines",
+          "tallarin"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tallarines"
+      },
+      {
+        "from": [
+          "caldo de pollo/ verduras",
+          "caldo de pollo/res/verduras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caldo"
+      },
+      {
+        "from": [
+          "huesos de res",
+          "sesos de res"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huesos de res"
+      },
+      {
+        "from": [
+          "aceite de oliva suave",
+          "aceite de oliva suave 0"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva "
+      },
+      {
+        "from": [
+          "queso de cabra",
+          "queso de cabrales"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso de cabra"
+      },
+      {
+        "from": [
+          "cebolla tierna",
+          "cebollas tiernas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla tierna"
+      },
+      {
+        "from": [
+          "frijoles cocidos",
+          "frijoles cocinados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alubias"
+      },
+      {
+        "from": [
+          "tomate cortado en rodajas",
+          "tomates cortados en rodajas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate "
+      },
+      {
+        "from": [
+          "gambones",
+          "gambones xl"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "gambones"
+      },
+      {
+        "from": [
+          "queso desmoronado",
+          "queso fresco desmoronado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso desmoronado"
+      },
+      {
+        "from": [
+          "cebolla picada en cubos",
+          "cebolla picada en dados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla"
+      },
+      {
+        "from": [
+          "tapas de empanadas",
+          "tapa de empanada"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tapas de empanadas"
+      },
+      {
+        "from": [
+          "ralladura de naranja",
+          "ralladura de 1 naranja"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "naranja"
+      },
+      {
+        "from": [
+          "queso blanco",
+          "queso blanco duro"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso blanco"
+      },
+      {
+        "from": [
+          "leche de soja sin azúcar",
+          "leche de soja sin azúcares"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "leche de soja sin azúcar"
+      },
+      {
+        "from": [
+          "chiles chipotle adobados",
+          "chile chipotle adobado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chiles chipotle adobados"
+      },
+      {
+        "from": [
+          "queso fresco",
+          "queso fresco 0%"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso fresco"
+      },
+      {
+        "from": [
+          "caldo concentrado de carne",
+          "concentrado de carne"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caldo concentrado de carne"
+      },
+      {
+        "from": [
+          "pimentón de la vera",
+          "pimentón dulce de la vera"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimentón de la vera"
+      },
+      {
+        "from": [
+          "jugo de limón",
+          "jugo de 1 limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limón"
+      },
+      {
+        "from": [
+          "jamón york",
+          "jamón de york"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "jamón york"
+      },
+      {
+        "from": [
+          "azúcar mascabado",
+          "azúcar mascabo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar mascabado"
+      },
+      {
+        "from": [
+          "granos de pimienta negra",
+          "unos granos de pimienta negra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "granos de pimienta negra"
+      },
+      {
+        "from": [
+          "cebollas en vinagre",
+          "cebollitas en vinagre"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebollas en vinagre"
+      },
+      {
+        "from": [
+          "tomate grande cortado en cuadros",
+          "tomate grande cortados en cubos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "langostinos cocidos",
+          "langostinos precocidos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "langostinos "
+      },
+      {
+        "from": [
+          "levadura fresca de panadero",
+          "levadura fresca de panadería"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "levadura fresca "
+      },
+      {
+        "from": [
+          "aceitunas verdes",
+          "aceitunas verdes enteras"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceitunas verdes"
+      },
+      {
+        "from": [
+          "zanahorias cortadas en cubos",
+          "zanahoria cortada en cubos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria"
+      },
+      {
+        "from": [
+          "zumo de limón",
+          "zumo de un limón"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limón"
+      },
+      {
+        "from": [
+          "costilla adobada",
+          "costillas adobadas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "costilla adobada"
+      },
+      {
+        "from": [
+          "jitomate picado en cuadritos",
+          "jitomates picados en cuadritos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "costilla",
+          "ricostilla"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "costilla"
+      },
+      {
+        "from": [
+          "dientes de ajo",
+          "4 dientes de ajos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "dientes de ajo"
+      },
+      {
+        "from": [
+          "judías verdes",
+          "judías verdes planas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "judías verdes"
+      },
+      {
+        "from": [
+          "semillas de mostaza",
+          "semillas de mostaza negra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "semillas de mostaza"
+      },
+      {
+        "from": [
+          "cien gramos de tocino",
+          "cien gramos de tocino magroso"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tocino"
+      },
+      {
+        "from": [
+          "cacao en polvo sin azúcar",
+          "cacao puro en polvo sin azúcar"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cacao en polvo sin azúcar"
+      },
+      {
+        "from": [
+          "pulpo cocido",
+          "pulpo ya cocido"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pulpo "
+      },
+      {
+        "from": [
+          "tomate",
+          "tomates 2"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "cebolla en gajos",
+          "cebolla roja en gajos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla"
+      },
+      {
+        "from": [
+          "zumo de limón",
+          "zumo de lima"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "limón"
+      },
+      {
+        "from": [
+          "queso mozzarella bola",
+          "queso mozzarella fresca"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso mozzarella "
+      },
+      {
+        "from": [
+          "chiles guajillo limpios suavizados en agua caliente",
+          "chiles guajillo limpios y suavizados en agua caliente"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chiles guajillo limpios suavizados en agua caliente"
+      },
+      {
+        "from": [
+          "semillas de sésamo tostadas",
+          "semillas de sésamo tostado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "semillas de sésamo "
+      },
+      {
+        "from": [
+          "crema de leche",
+          "crema de leche fría"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "crema de leche"
+      },
+      {
+        "from": [
+          "queso cabrales",
+          "queso de cabrales"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso de cabra"
+      },
+      {
+        "from": [
+          "huevo batido para pincelar",
+          "huevo para pincelar"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevo"
+      },
+      {
+        "from": [
+          "pimientos del piquillo 12",
+          "pimientos del piquillo asados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimientos del piquillo "
+      },
+      {
+        "from": [
+          "frijoles negros cocidos",
+          "frijoles negros cocinados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "alubias negritas"
+      },
+      {
+        "from": [
+          "pimiento verde italiano",
+          "pimiento rojo y verde italiano"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento verde italiano"
+      },
+      {
+        "from": [
+          "zanahorias picadas en cubos",
+          "zanahorias picadas en cubos y cocidas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria"
+      },
+      {
+        "from": [
+          "calabacines",
+          "calabacines 2"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "calabacín"
+      },
+      {
+        "from": [
+          "pimienta cayena",
+          "pimienta cayena entera"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta cayena"
+      },
+      {
+        "from": [
+          "queso rallado",
+          "quesos rallados"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso rallado"
+      },
+      {
+        "from": [
+          "salsa de tomate",
+          "salsa de tomate frito"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "salsa de tomate"
+      },
+      {
+        "from": [
+          "chorizo picante",
+          "chorizos picantes"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "chorizo picante"
+      },
+      {
+        "from": [
+          "carne de res para deshebrar",
+          "falda de res para deshebrar"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "carne de res para deshebrar"
+      },
+      {
+        "from": [
+          "espinacas baby",
+          "espinacas frescas baby"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "espinacas baby"
+      },
+      {
+        "from": [
+          "atún en agua al natural",
+          "atún natural en agua"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "atún en agua al natural"
+      },
+      {
+        "from": [
+          "salmón ahumado",
+          "jamón ahumado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "salmón ahumado"
+      },
+      {
+        "from": [
+          "migas de bacalao desalado",
+          "tiras de bacalao desalado"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "migas de bacalao desalado"
+      },
+      {
+        "from": [
+          "arroz integral cocido",
+          "arroz integral crudo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "arroz integral cocido"
+      },
+      {
+        "from": [
+          "arroz para sushi",
+          "arroz largo para sushi"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "arroz sushi"
+      },
+      {
+        "from": [
+          "pasta de ají amarillo",
+          "pasta ají amarillo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasta de ají amarillo"
+      },
+      {
+        "from": [
+          "anís estrellado",
+          "anís estrella"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "anís estrellado"
+      },
+      {
+        "from": [
+          "caldo de pollo/ verduras",
+          "caldo de verduras/pollo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "caldo"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "semillas de sésamo",
+          "semillas de sésamo negro",
+          "semillas de sésamo "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "semillas de sésamo"
+      },
+      {
+        "from": [
+          "aceite de oliva",
+          "aceite de oliva ",
+          "aceite de oliva y sal"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva"
+      },
+      {
+        "from": [
+          "queso mozzarella",
+          "queso mozzarella "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso mozzarella"
+      },
+      {
+        "from": [
+          "plátano macho",
+          "platano macho "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "plátano macho"
+      },
+      {
+        "from": [
+          "aceite de oliva ",
+          "aceite de oliva y sal"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva "
+      },
+      {
+        "from": [
+          "zanahoria",
+          "zanahoria "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "zanahoria"
+      },
+      {
+        "from": [
+          "levadura seca",
+          "levadura seca "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "levadura seca"
+      },
+      {
+        "from": [
+          "tomate",
+          "tomate "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate"
+      },
+      {
+        "from": [
+          "pimienta de cayena",
+          "pimienta cayena"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta de cayena"
+      },
+      {
+        "from": [
+          "ají amarillo",
+          "ají amarillo "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ají amarillo"
+      },
+      {
+        "from": [
+          "azúcar",
+          "azúcar "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "azúcar"
+      },
+      {
+        "from": [
+          "cebolla",
+          "cebolla "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "cebolla"
+      },
+      {
+        "from": [
+          "pimienta negra",
+          "pimienta negra entera"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta negra"
+      },
+      {
+        "from": [
+          "almendras",
+          "almendra "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "almendras"
+      },
+      {
+        "from": [
+          "morrón rojo",
+          "ají morrón rojo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "morrón rojo"
+      },
+      {
+        "from": [
+          "harina de trigo",
+          "harina de trigo "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "harina de trigo"
+      },
+      {
+        "from": [
+          "masa hojaldre",
+          "masa de hojaldre "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "masa hojaldre"
+      },
+      {
+        "from": [
+          "langostinos",
+          "langostinos "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "langostinos"
+      },
+      {
+        "from": [
+          "mantequilla",
+          "mantequilla "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mantequilla"
+      },
+      {
+        "from": [
+          "levadura fresca ",
+          "levadura fresca )"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "levadura fresca "
+      },
+      {
+        "from": [
+          "pechuga de pollo",
+          "pechuga de pollo "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pechuga de pollo"
+      },
+      {
+        "from": [
+          "queso de cabra",
+          "rulo de queso de cabra"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "queso de cabra"
+      },
+      {
+        "from": [
+          "pepitas de chocolate",
+          "pepitas/chips de chocolate"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pepitas de chocolate"
+      },
+      {
+        "from": [
+          "patata",
+          "patatas"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "patata"
+      },
+      {
+        "from": [
+          "pimiento rojo",
+          "pimiento rojo "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimiento rojo"
+      },
+      {
+        "from": [
+          "porotos ",
+          "porotos"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "porotos "
+      },
+      {
+        "from": [
+          "pimienta rosa",
+          "pimienta sal"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pimienta rosa"
+      },
+      {
+        "from": [
+          "bacalao ",
+          "bacalao"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "bacalao "
+      },
+      {
+        "from": [
+          "quinoa",
+          "quinoa "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "quinoa"
+      },
+      {
+        "from": [
+          "arroz sushi",
+          "arroz de sushi"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "arroz sushi"
+      },
+      {
+        "from": [
+          "mostaza",
+          "mostaza "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mostaza"
+      },
+      {
+        "from": [
+          "aceite de oliva",
+          "aceite de oliva "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "aceite de oliva",
+          "aceite de oliva "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "aceite de oliva"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "tomates pera",
+          "tomate pera"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "tomate pera"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "huevo",
+          "huevo "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "huevo"
+      },
+      {
+        "from": [
+          "yuca",
+          "yuca "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "yuca"
+      },
+      {
+        "from": [
+          "pavo",
+          "pavo "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pavo"
+      },
+      {
+        "from": [
+          "mango",
+          "mango "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "mango"
+      },
+      {
+        "from": [
+          "maíz",
+          "maíz "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "maíz"
+      },
+      {
+        "from": [
+          "agua",
+          "agua "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "agua"
+      },
+      {
+        "from": [
+          "ajo",
+          "ajo "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ajo"
+      },
+      {
+        "from": [
+          "pasas",
+          "pasas "
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pasas"
+      },
+      {
+        "from": [
+          "pulpo ",
+          "pulpo"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "pulpo "
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna nombre"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "ingrediente_original",
+    "description": "Esborrar la columna ingrediente_original"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "resto",
+    "description": "Esborrar la columna resto"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "unidad",
+    "description": "Esborrar la columna unidad"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "num",
+    "description": "Esborrar la columna num"
+  }
+]

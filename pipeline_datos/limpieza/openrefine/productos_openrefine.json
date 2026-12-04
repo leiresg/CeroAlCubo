@@ -1,0 +1,424 @@
+[
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value.trim()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna nombre mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "marca",
+    "expression": "value.trim()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna marca mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "categoria",
+    "expression": "value.trim()",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna categoria mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "value.replace(/[\\p{Zs}\\s]+/,' ')",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna nombre mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "nombre",
+    "expression": "grel:if(value.contains(\"aprox\"), \"si\", \"no\")",
+    "onError": "set-to-blank",
+    "newColumnName": "precio_aprox",
+    "columnInsertIndex": 1,
+    "description": "Crear columna precio_aprox a líndex {1} basada en la columna {2} usant lexpressió grel:if(value.contains(\"aprox\"), \"si\", \"no\")"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "precio_aprox",
+    "description": "Esborrar la columna precio_aprox"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "nombre",
+    "expression": "grel:if(value.toLowercase().contains(\"aprox\"), \"si\", \"no\")",
+    "onError": "set-to-blank",
+    "newColumnName": "precio_aprox",
+    "columnInsertIndex": 1,
+    "description": "Crear columna precio_aprox a líndex {1} basada en la columna {2} usant lexpressió grel:if(value.toLowercase().contains(\"aprox\"), \"si\", \"no\")"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "nombre",
+    "expression": "grel:if(value.match(/.*[a-zñáéíóú\\)\\.]((?:Pieza|Filete|Chuleta|Bandeja|Loncha|Paquete)\\s*(?:precio|[\\d,.]+\\s*[gGkK][rRgG]?)\\s*aprox\\.?)$/) != null, value.match(/.*[a-zñáéíóú\\)\\.]((?:Pieza|Filete|Chuleta|Bandeja|Loncha|Paquete)\\s*(?:precio|[\\d,.]+\\s*[gGkK][rRgG]?)\\s*aprox\\.?)$/)[0], \"\")",
+    "onError": "set-to-blank",
+    "newColumnName": "formato",
+    "columnInsertIndex": 1,
+    "description": "Crear columna formato a líndex {1} basada en la columna {2} usant lexpressió grel:if(value.match(/.*[a-zñáéíóú\\)\\.]((?:Pieza|Filete|Chuleta|Bandeja|Loncha|Paquete)\\s*(?:precio|[\\d,.]+\\s*[gGkK][rRgG]?)\\s*aprox\\.?)$/) != null, value.match(/.*[a-zñáéíóú\\)\\.]((?:Pieza|Filete|Chuleta|Bandeja|Loncha|Paquete)\\s*(?:precio|[\\d,.]+\\s*[gGkK][rRgG]?)\\s*aprox\\.?)$/)[0], \"\")"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "grel:value.replace(/(?<=[a-zñáéíóú\\)\\.])(Pieza|Filete|Chuleta|Bandeja|Loncha|Paquete)\\s*(precio|[\\d,.]+\\s*[gGkK][rRgG]?)\\s*aprox\\.?$/, \"\")",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna nombre mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "precio",
+    "expression": "grel:value.replace(/[^0-9,]/, \"\").replace(\",\", \".\").toNumber()",
+    "onError": "set-to-blank",
+    "newColumnName": "precio_eur",
+    "columnInsertIndex": 5,
+    "description": "Crear columna precio_eur a líndex {1} basada en la columna {2} usant lexpressió grel:value.replace(/[^0-9,]/, \"\").replace(\",\", \".\").toNumber()"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "marca",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "CAMPOFRÍO",
+          "CAMPOFRIO"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "CAMPOFRÍO"
+      },
+      {
+        "from": [
+          "VAHINÉ",
+          "VAHINE"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "VAHINÉ"
+      },
+      {
+        "from": [
+          "KELLOGG'S",
+          "KELLOGG`S"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "KELLOGG'S"
+      },
+      {
+        "from": [
+          "MUCHO MAS",
+          "MUCHO MÁS"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "MUCHO MAS"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna marca"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "marca",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "ALMA DE REY",
+          "ALMA DEL REY"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ALMA DEL REY"
+      },
+      {
+        "from": [
+          "BEN & JERRY",
+          "BEN & JERRYS"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "BEN & JERRYS"
+      },
+      {
+        "from": [
+          "FAM.BISCUITS",
+          "FAM.BISCUIT"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "FAM.BISCUITS"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna marca"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "marca",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "EL PASTORET",
+          "PASTORET"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "PASTORET"
+      },
+      {
+        "from": [
+          "PELLEGRINO",
+          "S.PELLEGRINO"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "PELLEGRINO"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna marca"
+  },
+  {
+    "op": "core/mass-edit",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "marca",
+    "expression": "value",
+    "edits": [
+      {
+        "from": [
+          "DI QUE SI",
+          "DIQUESÍ"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "DIQUESÍ"
+      },
+      {
+        "from": [
+          "ELPOZO",
+          "EL POZO"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "ELPOZO"
+      },
+      {
+        "from": [
+          "LACASA",
+          "LA CASA"
+        ],
+        "fromBlank": false,
+        "fromError": false,
+        "to": "LACASA"
+      }
+    ],
+    "description": "Editar cel·les massivament en la columna marca"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "nombre",
+    "expression": "grel:value + \"|\" + cells[\"marca\"].value + \"|\" + cells[\"precio\"].value",
+    "onError": "set-to-blank",
+    "newColumnName": "clave",
+    "columnInsertIndex": 1,
+    "description": "Crear columna clave a líndex {1} basada en la columna {2} usant lexpressió grel:value + \"|\" + cells[\"marca\"].value + \"|\" + cells[\"precio\"].value"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "clave",
+    "description": "Esborrar la columna clave"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "nombre",
+    "expression": "grel:value + \"|\" + if(isNonBlank(cells[\"marca\"].value), cells[\"marca\"].value, \"\") + \"|\" + cells[\"precio\"].value",
+    "onError": "set-to-blank",
+    "newColumnName": "clave",
+    "columnInsertIndex": 1,
+    "description": "Crear columna clave a líndex {1} basada en la columna {2} usant lexpressió grel:value + \"|\" + if(isNonBlank(cells[\"marca\"].value), cells[\"marca\"].value, \"\") + \"|\" + cells[\"precio\"].value"
+  },
+  {
+    "op": "core/row-reorder",
+    "mode": "row-based",
+    "sorting": {
+      "criteria": [
+        {
+          "valueType": "string",
+          "column": "clave",
+          "blankPosition": 2,
+          "errorPosition": 1,
+          "reverse": false,
+          "caseSensitive": false
+        }
+      ]
+    },
+    "description": "Reordenar files"
+  },
+  {
+    "op": "core/blank-down",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "clave",
+    "description": "Buidar cel·les cap avall en la columna clave"
+  },
+  {
+    "op": "core/row-removal",
+    "engineConfig": {
+      "facets": [
+        {
+          "type": "list",
+          "name": "clave",
+          "expression": "isBlank(value)",
+          "columnName": "clave",
+          "invert": false,
+          "omitBlank": false,
+          "omitError": false,
+          "selection": [
+            {
+              "v": {
+                "v": true,
+                "l": "true"
+              }
+            }
+          ],
+          "selectBlank": false,
+          "selectError": false
+        }
+      ],
+      "mode": "row-based"
+    },
+    "description": "Esborrar files"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "clave",
+    "description": "Esborrar la columna clave"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "precio",
+    "description": "Esborrar la columna precio"
+  },
+  {
+    "op": "core/column-addition",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "baseColumnName": "nombre",
+    "expression": "grel:if(value.match(/(?i).*?\\s((?:\\d+\\s*[xX]\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:gr?s?|kg|k|ml|cl|lt|l|uds?|und?s?|unid(?:ad(?:es)?)?|u|dc)\\.?)(?:\\s*aprox\\.?)?$/) != null, value.match(/(?i).*?\\s((?:\\d+\\s*[xX]\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:gr?s?|kg|k|ml|cl|lt|l|uds?|und?s?|unid(?:ad(?:es)?)?|u|dc)\\.?)(?:\\s*aprox\\.?)?$/)[0], \"\")",
+    "onError": "set-to-blank",
+    "newColumnName": "cantidad",
+    "columnInsertIndex": 1,
+    "description": "Crear columna cantidad a líndex {1} basada en la columna {2} usant lexpressió grel:if(value.match(/(?i).*?\\s((?:\\d+\\s*[xX]\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:gr?s?|kg|k|ml|cl|lt|l|uds?|und?s?|unid(?:ad(?:es)?)?|u|dc)\\.?)(?:\\s*aprox\\.?)?$/) != null, value.match(/(?i).*?\\s((?:\\d+\\s*[xX]\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:gr?s?|kg|k|ml|cl|lt|l|uds?|und?s?|unid(?:ad(?:es)?)?|u|dc)\\.?)(?:\\s*aprox\\.?)?$/)[0], \"\")"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "nombre",
+    "expression": "grel:value.replace(/(?i)\\s*(?:\\d+\\s*[xX]\\s*)?\\d+(?:[.,]\\d+)?\\s*(?:gr?s?|kg|k|ml|cl|lt|l|uds?|und?s?|unid(?:ad(?:es)?)?|u|dc)\\.?(?:\\s*aprox\\.?)?$/, \"\")",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna nombre mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/text-transform",
+    "engineConfig": {
+      "facets": [],
+      "mode": "row-based"
+    },
+    "columnName": "cantidad",
+    "expression": "grel:if(isBlank(value), cells[\"formato\"].value, value)",
+    "onError": "keep-original",
+    "repeat": false,
+    "repeatCount": 10,
+    "description": "Transformació de text a les cel·les de la columna cantidad mitjançant lexpressió {1}"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "formato",
+    "description": "Esborrar la columna formato"
+  },
+  {
+    "op": "core/column-removal",
+    "columnName": "precio_aprox",
+    "description": "Esborrar la columna precio_aprox"
+  }
+]

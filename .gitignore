@@ -1,0 +1,12 @@
+﻿.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*.class
+venv/
+env/
+.venv/
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*.xlsx
+~$*.csv
